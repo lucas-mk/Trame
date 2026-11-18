@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Design system — vitrine</title>
+  <link rel="stylesheet" href="build/tokens.css">
+  <link rel="stylesheet" href="components/components.css">
+</head>
+<body class="ui-page">
+  <header class="ui-header">
+    <strong>Design system</strong>
+    <nav class="ui-nav" aria-label="Sections">
+      <a href="#boutons" aria-current="page">Boutons</a>
+      <a href="#formulaires">Formulaires</a>
+      <a href="#retours">Retours</a>
+      <a href="#donnees">Données</a>
+    </nav>
+  </header>
+
+  <main class="ui-main ui-stack">
+    <h1>Vitrine des composants</h1>
+    <p class="ui-text-muted">Chaque composant du catalogue, avec les tokens générés depuis <code>tokens.json</code>.</p>
+
+    <section id="boutons" class="ui-card ui-stack">
+      <h2>Boutons</h2>
+      <div class="ui-row">
+        <button class="ui-btn ui-btn--primary" type="button">Principal</button>
+        <button class="ui-btn" type="button">Secondaire</button>
+        <button class="ui-btn ui-btn--ghost" type="button">Discret</button>
+        <button class="ui-btn ui-btn--danger" type="button">Supprimer</button>
+        <button class="ui-btn" type="button" disabled>Désactivé</button>
+      </div>
+    </section>
+
+    <section id="formulaires" class="ui-card ui-stack">
+      <h2>Formulaires</h2>
+      <div class="ui-field">
+        <label class="ui-label" for="nom">Nom</label>
+        <input class="ui-input" id="nom" aria-describedby="nom-aide">
+        <span class="ui-help" id="nom-aide">Tel qu'il apparaît sur vos documents.</span>
+      </div>
+      <div class="ui-field">
+        <label class="ui-label" for="mail">E-mail</label>
+        <input class="ui-input" id="mail" aria-invalid="true" aria-describedby="mail-err" value="jean@">
+        <span class="ui-error" id="mail-err">Ajoutez le domaine, par exemple jean@exemple.fr.</span>
+      </div>
+      <div class="ui-field">
+        <label class="ui-label" for="type">Type</label>
+        <select class="ui-select" id="type"><option>Option 1</option><option>Option 2</option></select>
+      </div>
+      <div class="ui-field">
+        <label class="ui-label" for="msg">Message</label>
+        <textarea class="ui-textarea" id="msg"></textarea>
+      </div>
+      <label class="ui-checkbox"><input type="checkbox"> J'accepte les conditions</label>
+    </section>
+
+    <section id="retours" class="ui-card ui-stack">
+      <h2>Retours</h2>
+      <div class="ui-row">
+        <span class="ui-badge">Brouillon</span>
+        <span class="ui-badge ui-badge--success">Validé</span>
+        <span class="ui-badge ui-badge--warning">En attente</span>
+        <span class="ui-badge ui-badge--danger">Refusé</span>
+      </div>
+      <div class="ui-alert" role="status">Information : vos modifications sont enregistrées automatiquement.</div>
+      <div class="ui-alert ui-alert--success" role="status">Demande envoyée.</div>
+      <div class="ui-alert ui-alert--warning" role="status">Votre session expire dans 5 minutes.</div>
+      <div class="ui-alert ui-alert--danger" role="alert">Envoi impossible : vérifiez votre connexion puis réessayez.</div>
+      <div class="ui-empty">
+        <p>Aucune demande pour l'instant.</p>
+        <button class="ui-btn ui-btn--primary" type="button">Créer une demande</button>
+      </div>
+      <div class="ui-stack"><div class="ui-skeleton"></div><div class="ui-skeleton"></div></div>
+      <p><span class="ui-annotation">Annotation de maquette</span> <span class="ui-todo">À confirmer</span></p>
+    </section>
+
+    <section id="donnees" class="ui-card ui-stack">
+      <h2>Données et navigation</h2>
+      <div class="ui-tabs" role="tablist">
+        <button class="ui-tab" role="tab" aria-selected="true">En cours</button>
+        <button class="ui-tab" role="tab" aria-selected="false">Terminées</button>
+      </div>
+      <div class="ui-toolbar">
+        <input class="ui-input" aria-label="Rechercher" placeholder="Rechercher">
+        <span class="ui-spacer"></span>
+        <button class="ui-btn ui-btn--primary" type="button">Nouvelle demande</button>
+      </div>
+      <table class="ui-table">
+        <thead><tr><th scope="col">Demande</th><th scope="col">Date</th><th scope="col">Statut</th></tr></thead>
+        <tbody>
+          <tr><td>Exemple A</td><td>12/11</td><td><span class="ui-badge ui-badge--success">Validée</span></td></tr>
+          <tr><td>Exemple B</td><td>15/11</td><td><span class="ui-badge ui-badge--warning">En attente</span></td></tr>
+        </tbody>
+      </table>
+      <ul class="ui-list">
+        <li class="ui-list-item"><span class="ui-avatar" aria-hidden="true">CM</span> Camille Martin <span class="ui-spacer"></span><a class="ui-link" href="#">Voir</a></li>
+        <li class="ui-list-item"><span class="ui-avatar" aria-hidden="true">AD</span> Alex Durand <span class="ui-spacer"></span><a class="ui-link" href="#">Voir</a></li>
+      </ul>
+      <div class="ui-modal" role="dialog" aria-labelledby="modal-titre">
+        <h3 id="modal-titre">Supprimer la demande ?</h3>
+        <p>Cette action est définitive.</p>
+        <div class="ui-row"><span class="ui-spacer"></span><button class="ui-btn" type="button">Annuler</button><button class="ui-btn ui-btn--danger" type="button">Supprimer</button></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

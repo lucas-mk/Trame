@@ -1,0 +1,11 @@
+---
+description: Démarre un nouveau projet (nom, taille, équipe, sources) et prépare la phase 1
+---
+
+On démarre le projet. Lis `cadrage/projet.md` et le README (section « Taille du projet »).
+
+1. Pose-moi en une fois : nom du projet et client, une phrase sur l'enjeu, échéance connue, équipe (responsable, sponsor, tech lead, autres), langue de rédaction des documents, et quelles sources j'ai déposées ou vais déposer dans `references/`.
+2. À partir de mes réponses, **propose une taille S, M ou L** avec ta raison en une phrase (S : quelques semaines, une équipe réduite, peu d'intégrations ; L : plusieurs profils, intégrations lourdes, données sensibles, ou plusieurs mois). J'arbitre.
+3. Remplis `cadrage/projet.md`, ajoute DEC-01 (taille retenue, décideur, raison) dans `cadrage/decisions.md`.
+4. Liste les fichiers présents dans `references/` et dis ce que tu en retiens en 3 lignes max chacun.
+5. Charge le skill `phase-1-cadrer` et pose les premières questions de la phase 1.
