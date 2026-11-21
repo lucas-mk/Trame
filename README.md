@@ -4,7 +4,8 @@ Kit de projet piloté par un·e UX designer avec Claude Code : du cadrage au cod
 
 - **5 phases** (au lieu de 8) : Cadrer → Comprendre → Concevoir → Valider → Livrer & mesurer.
 - **Profondeur adaptative** : taille S / M / L choisie au démarrage.
-- **Traçabilité vérifiée par script** (`/trace`), pas par des tableaux tenus à la main.
+- **Traçabilité vérifiée par script** (`/trace`), pas par des tableaux tenus à la main : du besoin à l'écran en passant par les fonctionnalités de chaque étape de parcours.
+- **Boucle de test outillée** : maquettes versionnées et cliquables, protocole figé avant les séances, une grille par participant, résultats comptés par script, décision accepté / itérer / abandonner.
 - **Design system en code** : `tokens.json` (format DTCG) synchronisable depuis Figma, mêmes composants pour les maquettes et la prod.
 - **Garde-fous automatiques** (hooks) : documents validés protégés, maquettes limitées au kit.
 - **Relecteurs en sous-agents** lancés en parallèle (`/challenge`).
@@ -27,8 +28,8 @@ Prérequis : Python 3.9+, Claude Code. Optionnel : connecteur Figma (synchro des
 |---|-------|----------|---------|------------|
 | 1 | Cadrer | `cadrage/1-cadrer.md` | Problème, objectifs & KPIs, besoins **BN**, parties prenantes, contraintes | Sponsor |
 | 2 | Comprendre | `cadrage/2-comprendre.md` | Profils **PR**, parcours actuels **JR**, exigences non fonctionnelles **NFR**, contraintes SI | Tech lead |
-| 3 | Concevoir | `cadrage/3-concevoir.md` | Parcours cibles **JR**, écrans **UX** + maquettes, hypothèses **HY**, lots **WP** | Sponsor + tech lead |
-| 4 | Valider | `cadrage/4-valider.md` | Tests utilisateurs, risques **RK**, estimation, go/no-go | Sponsor |
+| 3 | Concevoir | `cadrage/3-concevoir.md` | Parcours cibles **JR**, fonctionnalités par étape **FN**, écrans **UX** + maquettes cliquables (`mockups/vN/`), hypothèses **HY**, lots **WP** | Sponsor + tech lead |
+| 4 | Valider | `cadrage/4-valider.md` | Vagues de tests (tâches **TA**, grilles `tests/vague-N/`, constats **CO**), risques **RK**, estimation, go/no-go | Sponsor |
 | 5 | Livrer & mesurer | `cadrage/5-livrer.md` | Briefs Spec Kit par lot, constitution, suivi des KPIs après mise en ligne | Sponsor |
 
 Transverses : `cadrage/projet.md` (taille, phase en cours, équipe), `cadrage/decisions.md` (**DEC**), `cadrage/questions.md` (**Q**, questions ouvertes).
@@ -41,6 +42,7 @@ Chaque phase a son skill dans `.claude/skills/` : Claude le charge quand tu dis 
 |---------|---|---|---|
 | Phase 2 : recherche utilisateur | note courte | oui | oui |
 | Phase 2 : NFR | catégories clés | toutes | toutes |
+| Phase 3 : FN | parcours principaux (alertes seulement) | tous les parcours cibles | tous les parcours cibles |
 | Phase 3 : maquettes | écrans clés | tous les écrans | tous + états |
 | Phase 4 : tests utilisateurs | optionnel (risque tracé) | 1 vague | 2 vagues |
 | Phase 4 : relecteurs | 2 | 4 | tous |
@@ -68,9 +70,9 @@ Rouvrir un document validé : dis-le à Claude. Il ajoute une DEC « Réouvertur
 
 ## Identifiants
 
-`BN` besoin · `PR` profil · `JR` parcours · `UX` écran · `HY` hypothèse · `NFR` exigence non fonctionnelle · `WP` lot · `RK` risque · `DEC` décision · `Q` question · `KPI` indicateur.
+`BN` besoin · `PR` profil · `JR` parcours · `FN` fonctionnalité par étape de parcours · `UX` écran · `HY` hypothèse · `NFR` exigence non fonctionnelle · `WP` lot · `TA` tâche de test · `CO` constat de test · `RK` risque · `DEC` décision · `Q` question · `KPI` indicateur.
 
-Règle unique : **un ID est défini dans la première colonne d'un tableau de son document de phase** (BN et KPI en phase 1, PR, JR actuels et NFR en phase 2, JR cibles, UX, HY et WP en phase 3, RK en phase 4) ; toute autre mention est une référence. Les IDs d'une même ligne sont liés. C'est tout ce dont `trace.py` a besoin.
+Règle unique : **un ID est défini dans la première colonne d'un tableau de son document de phase** (BN et KPI en phase 1, PR, JR actuels et NFR en phase 2, JR cibles, FN, UX, HY et WP en phase 3, TA, CO et RK en phase 4) ; toute autre mention est une référence. Les IDs d'une même ligne sont liés. C'est tout ce dont `trace.py` a besoin.
 
 ## Design system
 
@@ -78,7 +80,20 @@ Règle unique : **un ID est défini dans la première colonne d'un tableau de so
 
 - **Depuis Figma** : avec le connecteur Figma, demande « synchronise les tokens depuis <lien Figma> ». Claude lit les variables et met à jour `tokens.json`.
 - **Vers le code** : en phase 5, la constitution Spec Kit impose d'utiliser ces fichiers et ces classes en prod. Maquettes et produit partagent ainsi les mêmes composants.
-- **Garde-fou** : un hook rejette toute classe hors catalogue dans `mockups/`.
+- **Garde-fou** : un hook rejette toute classe hors catalogue et tout lien `href="#"` dans `mockups/`.
+
+## Maquettes et tests
+
+**Du parcours à l'écran.** En phase 3, chaque étape d'un parcours cible reçoit ses fonctionnalités **FN** : ce que l'utilisateur doit pouvoir faire et les informations dont il a besoin. Les écrans **UX** regroupent ces FN ; `trace.py` vérifie que chaque FN est portée par un écran et que chaque parcours cible a ses FN.
+
+**Maquettes versionnées et cliquables.** Une version = un dossier `mockups/v1/`, `v2/`… avec un `index.html` (sommaire des parcours) et un fichier par écran, créés à partir de `mockups/_gabarit/`. Les actions du parcours sont de vrais liens entre écrans : la maquette se teste par simple double-clic, sans serveur. `python3 scripts/verifier_liens.py` contrôle les liens cassés, les écrans inatteignables depuis le sommaire et les liens morts (aussi lancé par `trace.py`). Une version testée n'est plus modifiée.
+
+**Une vague de test.**
+
+1. Tâches **TA** et seuils d'acceptation dans `4-valider.md`, puis DEC « Gel du protocole » : on ne déplace pas les seuils après coup.
+2. Une grille par participant : `tests/_grille.md` copiée dans `tests/vague-N/P1.md`… (aucun nom ni donnée réelle).
+3. `python3 scripts/resultats_tests.py --vague N` compte réussites, aides et échecs par tâche et compare au seuil.
+4. Constats **CO**, chacun avec une suite (DEC ou Q), puis DEC **accepté / itérer / abandonner**. « Itérer » crée `mockups/vN+1/` et une nouvelle vague.
 
 ## Passage à Spec Kit (phase 5)
 

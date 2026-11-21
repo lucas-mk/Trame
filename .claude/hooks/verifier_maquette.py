@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Hook PostToolUse : une maquette n'utilise que les classes ui-* du catalogue et aucune valeur en dur.
 
-S'applique aux fichiers mockups/*.html. Code de sortie 2 = retour envoyé à Claude pour correction.
+S'applique aux fichiers HTML de mockups/ (versions mockups/vN/ et gabarits). Code de sortie 2 = retour envoyé à Claude pour correction.
 """
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -31,14 +32,18 @@ def main():
     if not chemin:
         sys.exit(0)
     p = Path(chemin).resolve()
-    if p.suffix != ".html" or p.parent.name != "mockups" or not p.exists():
+    if p.suffix != ".html" or "mockups" not in p.parts or not p.exists():
         sys.exit(0)
 
     racine = racine_projet(p)
+    try:
+        p.relative_to(racine / "mockups")
+    except ValueError:
+        sys.exit(0)
     catalogue = racine / "design-system" / "catalogue.md"
     autorisees = set(CLASSE_CATALOGUE.findall(catalogue.read_text(encoding="utf-8"))) if catalogue.exists() else set()
 
-    html = p.read_text(encoding="utf-8")
+    html = re.sub(r"<!--.*?-->", "", p.read_text(encoding="utf-8"), flags=re.S)  # les commentaires ne comptent pas
     problemes = []
 
     inconnues = set()
@@ -57,8 +62,15 @@ def main():
             problemes.append("Couleur en dur dans un style : utilise les variables var(--...) de tokens.css.")
             break
 
-    if 'href="../design-system/build/tokens.css"' not in html:
-        problemes.append('La maquette doit lier ../design-system/build/tokens.css (pars de mockups/_gabarit.html).')
+    attendu = os.path.relpath(racine / "design-system" / "build" / "tokens.css", p.parent).replace(os.sep, "/")
+    if f'href="{attendu}"' not in html:
+        problemes.append(f"La maquette doit lier {attendu} (pars de mockups/_gabarit/ecran.html).")
+
+    if p.parent.name != "_gabarit" and re.search(r'<a\b[^>]*href\s*=\s*"#"', html):
+        problemes.append(
+            'Lien href="#" : une action du parcours pointe vers l\'écran suivant (href="UX-yy-nom.html"). '
+            "Si la cible n'est pas encore conçue, crée une Q-xx et pointe vers index.html."
+        )
 
     if problemes:
         print(f"Maquette {p.name} non conforme :\n- " + "\n- ".join(problemes), file=sys.stderr)

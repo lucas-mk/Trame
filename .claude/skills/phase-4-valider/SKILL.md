@@ -8,10 +8,19 @@ description: Phase 4 du projet (Valider) : tests utilisateurs sur les maquettes,
 Document : `cadrage/4-valider.md`. Validation : sponsor.
 
 ## 1. Tests utilisateurs
-- **Doutes à lever** : HY-xx non testées, Q-xx liées à l'usage. Chaque doute a un ID dans le tableau.
-- **Protocole** : participants par PR (environ 5 par profil, sinon dis-le), format, consentement. Chaque tâche vient d'un JR, référence ses UX et le doute qu'elle lève. Le scénario ne doit rien suggérer de l'interface.
-- **Après les sessions** (à partir de mes notes) : constats avec gravité (bloquant / majeur / mineur). Chaque constat devient une DEC (résolu) ou une Q (à traiter). Mets à jour les statuts HY (confirmée / rejetée / non concluante) et UX (`testé`).
-- **Retour en phase 3** : propose les changements, attends mon accord, puis ajoute une DEC de réouverture. Les maquettes modifiées repassent en `brouillon`.
+Une vague = une version de maquettes (`mockups/vN/`) testée avec un protocole figé. Taille M : 1 vague minimum, L : 2.
+
+1. **Doutes à lever** : HY-xx non testées, Q-xx liées à l'usage.
+2. **Protocole** : ajoute la vague au tableau « Vagues » (version testée, participants par PR, environ 5 par profil sinon dis-le, format, consentement). Écris les tâches **TA-xx** : chacune vient d'un JR, cite ses UX et le doute qu'elle lève, a un critère de réussite et un **seuil d'acceptation** proposé (ex. « 4/5 sans aide »). Le scénario ne doit rien suggérer de l'interface. Je fixe les seuils.
+3. **Avant les séances** : vérifie que `python3 scripts/verifier_liens.py --version N` est sans erreur, puis propose-moi de **figer le protocole** : DEC « Gel du protocole, vague N » reportée dans la colonne « Protocole figé ». Ensuite, tâches et seuils ne bougent plus sans nouvelle DEC qui dit pourquoi.
+4. **Pendant les séances** : une grille par participant, copiée de `tests/_grille.md` vers `tests/vague-N/P1.md`, `P2.md`… Aucun nom ni donnée réelle. Si je te dicte ou colle mes notes, remplis la grille avec des faits observés, sans interpréter.
+5. **Après les séances** :
+   - lance `python3 scripts/resultats_tests.py --vague N` et colle le tableau dans « Résultats par tâche ». Ne compte jamais toi-même ;
+   - écris les constats **CO-xx** : fait observé, gravité (bloquant / majeur / mineur), TA / UX, preuve (quels participants). Chaque constat a une suite : DEC (traité) ou Q (à traiter) ;
+   - mets à jour les statuts HY (confirmée / rejetée / non concluante, avec TA et CO en preuve) et UX (`testé`).
+6. **Décision après la vague** : propose un verdict argumenté (seuils atteints, constats bloquants) parmi **accepté / itérer / abandonner** ; je décide (DEC, reportée dans la colonne « Décision »).
+   - **Itérer** : propose les changements, attends mon accord, ajoute une DEC de réouverture de `3-concevoir.md`, crée `mockups/vN+1/` (voir skill phase 3), puis une nouvelle vague.
+   - **Abandonner** : la DEC dit pourquoi ; le go/no-go en tient compte.
 - Taille S sans test : écris la raison et crée un RK.
 
 ## 2. Risques

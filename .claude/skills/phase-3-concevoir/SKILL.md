@@ -1,6 +1,6 @@
 ---
 name: phase-3-concevoir
-description: Phase 3 du projet (Concevoir) : parcours cibles JR, écrans UX et maquettes HTML avec le design system, hypothèses HY, découpage en lots WP. À utiliser pour transformer croquis, captures Figma ou prototypes en maquettes, ou concevoir des écrans à partir des parcours.
+description: Phase 3 du projet (Concevoir) : parcours cibles JR, fonctionnalités par étape FN, écrans UX et maquettes HTML avec le design system, hypothèses HY, découpage en lots WP. À utiliser pour transformer croquis, captures Figma ou prototypes en maquettes, ou concevoir des écrans à partir des parcours.
 ---
 
 # Phase 3 — Concevoir
@@ -9,10 +9,11 @@ Document : `cadrage/3-concevoir.md`. Validation : sponsor + tech lead.
 
 ## Ordre de travail
 1. **Parcours cibles JR-xx** à partir des parcours actuels et des BN : étapes, gain attendu par rapport à l'actuel, PR, BN.
-2. **Liste des écrans UX-xx** déduite des parcours. Propose-la et **attends ma confirmation** avant toute maquette.
-3. **Maquettes** (voir ci-dessous).
-4. **Hypothèses HY-xx** : chaque usage incertain (« les utilisateurs trouveront le filtre », « ils acceptent de créer un compte ») avec comment le tester.
-5. **Lots WP-xx** : un lot = une tranche de valeur livrable seule, estimable en quelques semaines, avec un résultat testable. Sur la ligne : BN, PR, JR, UX, NFR, priorité, dépendances.
+2. **Fonctionnalités par étape FN-xx** : pour chaque étape de chaque parcours cible, ce que l'utilisateur doit pouvoir faire et les informations dont il a besoin à ce moment-là (une ligne par étape, ou plusieurs si l'étape en demande). Sur la ligne : JR, BN. Une information dont la source est inconnue (qui la saisit, d'où elle vient) devient une Q-xx. Propose le tableau et **attends ma confirmation**.
+3. **Liste des écrans UX-xx** déduite des FN : un écran regroupe les FN d'une ou plusieurs étapes ; chaque FN est portée par au moins un écran. Propose-la et **attends ma confirmation** avant toute maquette.
+4. **Maquettes** (voir ci-dessous).
+5. **Hypothèses HY-xx** : chaque usage incertain (« les utilisateurs trouveront le filtre », « ils acceptent de créer un compte ») avec comment le tester.
+6. **Lots WP-xx** : un lot = une tranche de valeur livrable seule, estimable en quelques semaines, avec un résultat testable. Sur la ligne : BN, PR, JR, UX, NFR, priorité, dépendances.
 
 ## Entrées acceptées (toutes optionnelles), nommées `UX-xx-nom`
 - Croquis : `references/ux/croquis/UX-xx-nom.png`
@@ -21,12 +22,18 @@ Document : `cadrage/3-concevoir.md`. Validation : sponsor + tech lead.
 - **Figma** : si le connecteur Figma est disponible, lis le frame (contexte de design, capture). Sinon, demande une capture.
 - Aucune entrée : conçois à partir du parcours (type « IA »).
 
+## Versions de maquettes
+Les maquettes vivent dans `mockups/vN/`, N étant la version indiquée dans `3-concevoir.md` (v1 au départ). Une version testée n'est plus modifiée : après une décision « itérer » en phase 4, copie la version dans `mockups/vN+1/`, mets à jour la version en cours dans `3-concevoir.md`, et modifie la copie. Les écrans modifiés repassent en `brouillon`.
+
 ## Produire une maquette
-1. Transcris l'entrée : objectif de l'écran, zones, éléments, actions, navigation, états (vide, chargement, erreur, succès). Pose des questions sur tout ce qui est illisible ou ambigu, ne devine jamais.
+1. Transcris l'entrée : objectif de l'écran, FN portées, zones, éléments, actions, navigation, états (vide, chargement, erreur, succès). Pose des questions sur tout ce qui est illisible ou ambigu, ne devine jamais.
 2. Associe chaque élément à un composant de `design-system/catalogue.md`. Un composant manquant → Q-xx.
-3. Pars de `mockups/_gabarit.html` et écris `mockups/UX-xx-nom.html`, avec uniquement des classes `ui-*` du catalogue (le hook vérifie). Contenu métier inconnu → « À confirmer ».
-4. Note la source, les composants et les écarts dans le tableau des écrans de `3-concevoir.md`. Statut : `brouillon`.
-5. Taille L : ajoute les états d'erreur et vides dans la même page (sections séparées).
+3. Pars de `mockups/_gabarit/ecran.html` et écris `mockups/vN/UX-xx-nom.html`, avec uniquement des classes `ui-*` du catalogue (le hook vérifie). Contenu métier inconnu → « À confirmer ».
+4. **Rends le parcours cliquable** : chaque action qui fait avancer un parcours est un lien `<a href="UX-yy-nom.html">` vers l'écran suivant (classe `ui-btn` s'il a l'apparence d'un bouton). Jamais `href="#"` (le hook le refuse) : si l'écran cible n'est pas encore conçu, pointe vers `index.html` et crée une Q-xx.
+5. Tiens à jour `mockups/vN/index.html` (gabarit `mockups/_gabarit/index.html`) : un point de départ par parcours. Chaque écran doit être atteignable depuis ce sommaire.
+6. Note la source, les FN, les composants et les écarts dans le tableau des écrans de `3-concevoir.md`. Statut : `brouillon`.
+7. Taille L : ajoute les états d'erreur et vides dans la même page (sections séparées).
+8. Lance `python3 scripts/verifier_liens.py` : liens cassés, écrans orphelins et liens morts doivent être à zéro avant un test.
 
 ## Synchroniser le design system depuis Figma
 Sur demande, lis les variables Figma (couleurs, typo, espacements, rayons) et mets à jour `design-system/tokens.json` au format DTCG (`$value`, `$type`). Lance ensuite `python3 scripts/build_tokens.py`. Les écarts de nommage deviennent des Q-xx.

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UX-xx — Nom de l'écran</title>
+  <link rel="stylesheet" href="../../design-system/build/tokens.css">
+  <link rel="stylesheet" href="../../design-system/components/components.css">
+  <!--
+    Maquette de cadrage — Trame
+    Copier dans mockups/vN/UX-xx-nom.html (N = version en cours, voir 3-concevoir.md).
+    Écran : UX-xx · Parcours : JR-xx · Fonctionnalités : FN-xx · Source : croquis / capture / Figma / prototype / IA
+    Statut : brouillon
+    Règles :
+    - uniquement les classes ui-* de design-system/catalogue.md, aucune couleur en dur ;
+    - navigation cliquable : un lien vers un autre écran est un <a href="UX-yy-nom.html">
+      (avec class="ui-btn ..." s'il a l'apparence d'un bouton), jamais href="#" sur une action du parcours ;
+    - liens relatifs uniquement : la maquette s'ouvre par simple double-clic.
+  -->
+</head>
+<body class="ui-page">
+  <header class="ui-header">
+    <strong>Nom du service</strong>
+    <nav class="ui-nav" aria-label="Navigation principale">
+      <a href="index.html">Sommaire des écrans</a>
+    </nav>
+  </header>
+
+  <main class="ui-main ui-stack">
+    <p class="ui-annotation">Maquette proposée par l'IA, à valider (idéalement en test utilisateur).</p>
+
+    <h1>Titre de l'écran</h1>
+    <p class="ui-text-muted">Phrase d'introduction : <span class="ui-todo">À confirmer</span></p>
+
+    <section class="ui-card ui-stack" aria-labelledby="bloc-1">
+      <h2 id="bloc-1">Bloc principal</h2>
+      <div class="ui-row">
+        <a class="ui-btn ui-btn--primary" href="UX-yy-ecran-suivant.html">Action principale</a>
+        <a class="ui-btn" href="index.html">Action secondaire</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

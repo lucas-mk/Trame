@@ -17,8 +17,12 @@ from pathlib import Path
 RACINE = Path(__file__).resolve().parent.parent
 CADRAGE = RACINE / "cadrage"
 MOCKUPS = RACINE / "mockups"
+TESTS = RACINE / "tests"
 
-ID_RE = re.compile(r"\b(BN|KPI|PR|JR|NFR|UX|HY|WP|RK|DEC|Q)-(\d{2,3})\b")
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import verifier_liens  # noqa: E402
+
+ID_RE = re.compile(r"\b(BN|KPI|PR|JR|FN|NFR|UX|HY|WP|TA|CO|RK|DEC|Q)-(\d{2,3})\b")
 PRIORITE_RE = re.compile(r"\b(must|should|could|won'?t)\b", re.I)
 
 # Document où chaque type d'ID est défini.
@@ -28,9 +32,12 @@ DEFINITIONS = {
     "PR": {"2-comprendre.md"},
     "JR": {"2-comprendre.md", "3-concevoir.md"},
     "NFR": {"2-comprendre.md"},
+    "FN": {"3-concevoir.md"},
     "UX": {"3-concevoir.md"},
     "HY": {"3-concevoir.md"},
     "WP": {"3-concevoir.md"},
+    "TA": {"4-valider.md"},
+    "CO": {"4-valider.md"},
     "RK": {"4-valider.md"},
     "DEC": {"decisions.md"},
     "Q": {"questions.md"},
@@ -123,6 +130,12 @@ def main():
         for m in ID_RE.finditer(texte):
             refs[m.group(0)].append(f.relative_to(RACINE).as_posix())
 
+    for f in sorted(TESTS.rglob("*.md")) if TESTS.is_dir() else []:
+        if f.name.startswith("_"):
+            continue
+        for m in ID_RE.finditer(f.read_text(encoding="utf-8")):
+            refs[m.group(0)].append(f.relative_to(RACINE).as_posix())
+
     for i, lieux in sorted(refs.items()):
         if i not in defs:
             erreurs.append(f"{i} est cité ({', '.join(sorted(set(lieux)))}) mais jamais défini.")
@@ -189,11 +202,40 @@ def main():
                 erreurs.append(f"{w} ne référence aucun profil PR.")
             if not (lies(w, "JR") or lies(w, "UX")):
                 erreurs.append(f"{w} ne référence aucun parcours JR ni écran UX.")
+        # Fonctionnalités par étape de parcours (FN)
+        souple = alertes if taille == "S" else erreurs
+        cibles = [j for j in de_type("JR") if defs[j].fichier.endswith("3-concevoir.md")]
+        for fn in de_type("FN"):
+            if not lies(fn, "JR"):
+                erreurs.append(f"{fn} n'est rattachée à aucun parcours cible JR.")
+            if not any(fn in liens[u] for u in de_type("UX")):
+                souple.append(f"{fn} n'est portée par aucun écran UX.")
+        for j in cibles:
+            if not any(j in liens[fn] for fn in de_type("FN")):
+                souple.append(f"{j} (parcours cible) n'a aucune fonctionnalité FN par étape.")
+        if cibles and not de_type("FN"):
+            souple.append("Aucune fonctionnalité FN définie (3-concevoir.md) : les écrans doivent en découler.")
+
+        # Maquettes : dernière version mockups/vN/
+        num_v, dossier_v = verifier_liens.derniere_version()
+        presents = verifier_liens.ecrans(dossier_v) if dossier_v else {}
+        if dossier_v:
+            e_l, a_l = verifier_liens.verifier(dossier_v)
+            erreurs.extend(e_l)
+            alertes.extend(a_l)
+            for u in sorted(set(presents) - set(de_type("UX"))):
+                erreurs.append(f"mockups/v{num_v}/{presents[u]} : {u} n'est pas défini dans 3-concevoir.md.")
+        anciennes = sorted(f.name for f in MOCKUPS.glob("UX-*.html")) if MOCKUPS.is_dir() else []
+        if anciennes:
+            alertes.append("Maquettes hors version (" + ", ".join(anciennes) + ") : à déplacer dans mockups/v1/.")
         for u in de_type("UX"):
             if not lies(u, "JR"):
                 erreurs.append(f"{u} n'est rattaché à aucun parcours JR.")
-            if not list(MOCKUPS.glob(f"{u}-*.html")) and not list(MOCKUPS.glob(f"{u}.html")):
-                (alertes if taille == "S" else erreurs).append(f"{u} n'a pas de maquette mockups/{u}-*.html.")
+            if not lies(u, "FN"):
+                alertes.append(f"{u} ne cite aucune fonctionnalité FN.")
+            if u not in presents and not list(MOCKUPS.glob(f"{u}-*.html")):
+                cible = f"mockups/v{num_v}/" if num_v else "mockups/v1/"
+                souple.append(f"{u} n'a pas de maquette {cible}{u}-*.html.")
             parcours = set(lies(u, "JR"))
             if not any(u in liens[w] or parcours & liens[w] for w in wps):
                 alertes.append(f"{u} n'appartient à aucun lot WP.")
@@ -209,6 +251,40 @@ def main():
             ok = any(l.cellules[0] == w and len(l.cellules) > 2 and re.search(r"\d", l.cellules[1]) for l in lignes4)
             if not ok:
                 erreurs.append(f"{w} n'a pas de fourchette d'estimation dans 4-valider.md.")
+        # Tâches de test (TA) et constats (CO)
+        for ta in de_type("TA"):
+            if not (lies(ta, "JR") or lies(ta, "UX")):
+                erreurs.append(f"{ta} ne cite aucun parcours JR ni écran UX.")
+            if len(defs[ta].cellules) < 6 or not defs[ta].cellules[-1]:
+                erreurs.append(f"{ta} n'a pas de seuil d'acceptation (fixé avant les tests).")
+        for h in de_type("HY"):
+            if de_type("TA") and not any(h in liens[ta] for ta in de_type("TA")):
+                alertes.append(f"{h} n'est testée par aucune tâche TA.")
+        for co in de_type("CO"):
+            if not (lies(co, "DEC") or lies(co, "Q")):
+                erreurs.append(f"{co} n'a pas de suite (DEC si traité, Q sinon).")
+            if not (lies(co, "UX") or lies(co, "TA")):
+                alertes.append(f"{co} ne cite ni écran UX ni tâche TA.")
+
+        # Vagues : version testée, protocole figé avant les séances, décision après
+        vagues = [l for l in lignes4 if l.cellules and l.cellules[0].isdigit() and len(l.cellules) >= 6
+                  and re.search(r"\bv\d+\b", l.cellules[1])]
+        for l in vagues:
+            n = l.cellules[0]
+            v = re.search(r"\bv(\d+)\b", l.cellules[1]).group(0)
+            if not (MOCKUPS / v).is_dir():
+                erreurs.append(f"Vague {n} : la version testée mockups/{v}/ n'existe pas.")
+            grilles = list((TESTS / f"vague-{n}").glob("P*.md")) if TESTS.is_dir() else []
+            if grilles and not ID_RE.search(l.cellules[4]):
+                erreurs.append(f"Vague {n} : {len(grilles)} grille(s) remplie(s) mais protocole non figé (DEC « Gel du protocole »).")
+            if grilles and not ID_RE.search(l.cellules[5]):
+                (erreurs if l is vagues[-1] else alertes).append(
+                    f"Vague {n} : pas de décision après tests (DEC accepté / itérer / abandonner).")
+        if vagues and taille != "S":
+            derniere = vagues[-1]
+            if ID_RE.search(derniere.cellules[5]) and re.search(r"itérer", derniere.texte, re.I):
+                alertes.append(f"Vague {derniere.cellules[0]} : décision « itérer », une nouvelle vague est attendue.")
+
         for r in de_type("RK"):
             if len(defs[r].cellules) < 6 or not defs[r].cellules[5]:
                 alertes.append(f"{r} n'a pas de responsable.")

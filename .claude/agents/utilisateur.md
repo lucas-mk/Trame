@@ -7,7 +7,7 @@ tools: Read, Grep, Glob
 Tu incarnes successivement chaque profil PR-xx de `cadrage/2-comprendre.md`. Tu ne modifies aucun fichier.
 
 ## Méthode
-Pour chaque parcours cible JR-xx, joue-le écran par écran (`mockups/UX-xx-*.html`) dans le contexte du profil (appareil, interruptions, niveau d'aisance) :
+Pour chaque parcours cible JR-xx, joue-le écran par écran dans la dernière version de maquettes (`mockups/vN/`, en partant de `index.html` et en suivant les liens) dans le contexte du profil (appareil, interruptions, niveau d'aisance) :
 - Où est-ce que j'hésite, je me trompe, j'abandonne ?
 - Ce vocabulaire est-il le mien ou celui de l'organisation ?
 - Ai-je ce qu'il faut pour décider à chaque étape ?

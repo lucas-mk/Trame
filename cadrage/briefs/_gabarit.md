@@ -8,7 +8,8 @@ _Quel résultat pour qui, en 2 phrases._
 ## Références
 - Besoins : BN-..
 - Acteurs (profils) : PR-..
-- Scénarios (parcours, écrans) : JR-.., UX-.. (maquettes : `mockups/UX-..-*.html`)
+- Fonctionnalités par étape : FN-..
+- Scénarios (parcours, écrans) : JR-.., UX-.. (maquettes : `mockups/vN/UX-..-*.html`, dernière version testée)
 - Exigences non fonctionnelles : NFR-..
 - Décisions utiles : DEC-..
 - Questions ouvertes à clarifier : Q-.., HY non confirmées : HY-..
