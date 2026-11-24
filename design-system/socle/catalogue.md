@@ -1,6 +1,8 @@
-# Catalogue des composants
+# Catalogue des composants Socle
 
-Seules les classes listées ici (entre accents graves) sont autorisées dans `mockups/` (vérifié par hook) et, via la constitution Spec Kit, en production. Ajouter un composant = l'ajouter ici + dans `components/components.css` + dans `showcase.html`.
+Composants communs à tous les projets. Seules les classes listées ici et dans `design-system/projet/catalogue.md` (entre accents graves) sont autorisées dans `mockups/` (vérifié par hook) et, via la constitution Spec Kit, en production.
+
+Ce fichier fait partie de Socle : il ne se modifie pas dans un projet. Un composant propre au projet va dans `design-system/projet/` ; une évolution utile à tous se fait dans la source de Socle, puis Socle est mis à jour dans les projets (voir `design-system/README.md`).
 
 ## Mise en page
 | Classe | Rôle | Règles |

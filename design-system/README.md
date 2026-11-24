@@ -1,20 +1,16 @@
-# Design system
+# Design system : Socle + charte du projet
 
-| Fichier | Rôle |
-|---------|------|
-| `tokens.json` | **Source unique** des tokens (format DTCG : `$value`, `$type`, alias `{color.primary}`) |
-| `build/tokens.css` | Généré par `scripts/build_tokens.py` (variables `--color-primary`…). Ne pas modifier à la main |
-| `components/components.css` | Composants `ui-*`, uniquement à base de variables |
-| `catalogue.md` | Liste des classes autorisées et règles d'usage (lue par le hook des maquettes) |
-| `showcase.html` | Vitrine à ouvrir dans un navigateur |
+Explication complète dans le README principal, section « Design system : Socle + charte du projet ».
 
-## Contrastes vérifiés au build
-`tokens.json` déclare dans `$extensions["trame.contrastes"]` les paires texte/fond à contrôler (WCAG : 4,5:1 pour le texte, 3:1 pour les composants). Le build échoue si une paire passe sous le seuil.
+| Fichier | Couche | Rôle | Modifié par |
+|---------|--------|------|-------------|
+| `socle/tokens.json` | Socle | Valeurs de base de tous les tokens (DTCG), groupes surchargeables, paires de contraste, version | Personne dans un projet |
+| `socle/components.css` | Socle | Composants `ui-*`, uniquement à base de variables | Personne dans un projet |
+| `socle/catalogue.md` | Socle | Classes autorisées et règles d'usage (lu par le hook des maquettes) | Personne dans un projet |
+| `socle/showcase.html` | Socle | Vitrine : tous les composants, habillés par la charte du projet | Personne dans un projet |
+| `projet/tokens.json` | Charte | Uniquement les valeurs qui changent (couleurs, polices, graisses, arrondis, ombres, espacements) | `/kit-ui` |
+| `projet/charte.md` | Charte | Origine de chaque valeur, écarts avec la charte | `/kit-ui` |
+| `projet/components.css`, `projet/catalogue.md` | Charte | Composants propres au projet (vides par défaut) | Après une DEC « composant projet » |
+| `build/tokens.css` | Résultat | Fusion Socle + charte, générée par `scripts/build_tokens.py` | Généré, ne pas modifier |
 
-## Brancher le design system du client
-- **Depuis Figma** (connecteur Figma) : « Synchronise les tokens depuis <lien du fichier Figma> ». Claude lit les variables, met à jour `tokens.json` en gardant les noms existants (les écarts deviennent des questions), puis régénère la CSS.
-- **Depuis un fichier de tokens** (Tokens Studio, Style Dictionary) : dépose-le dans `references/` et demande la conversion au format DTCG.
-- **Composants du client** : remplace `components.css` et mets à jour `catalogue.md` et `showcase.html`. Garde le préfixe ou change-le partout (hook compris).
-
-## En production
-La constitution Spec Kit (phase 5) impose ces fichiers et ces classes. Un composant manquant s'ajoute ici d'abord (catalogue + CSS + vitrine), puis s'utilise.
+Ordre de chargement dans une page : `build/tokens.css`, `socle/components.css`, `projet/components.css`.

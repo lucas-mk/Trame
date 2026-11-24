@@ -1,9 +1,18 @@
 #!/usr/bin/env python3
-"""Génère design-system/build/tokens.css depuis design-system/tokens.json (format DTCG)
-et vérifie les contrastes déclarés dans $extensions["trame.contrastes"] (WCAG 2.x).
+"""Génère design-system/build/tokens.css en fusionnant deux couches (format DTCG) :
+
+1. design-system/socle/tokens.json : valeurs de base de Socle, communes à tous les projets ;
+2. design-system/projet/tokens.json : charte du projet, qui surcharge certaines de ces valeurs.
+
+Contrôles :
+- la charte ne crée pas de token : chaque nom doit exister dans Socle ;
+- la charte ne touche qu'aux groupes déclarés surchargeables par Socle
+  ($extensions["trame.surchargeable"] : couleurs, polices, arrondis…) ;
+- les contrastes déclarés dans $extensions["trame.contrastes"] (Socle, plus ceux du projet)
+  respectent leur seuil WCAG, une fois la charte appliquée.
 
 Usage : python3 scripts/build_tokens.py
-Code de sortie : 1 si le JSON est invalide ou si un contraste est insuffisant.
+Code de sortie : 1 si un JSON est invalide, si la charte sort de son rôle ou si un contraste est insuffisant.
 """
 import json
 import re
@@ -11,7 +20,8 @@ import sys
 from pathlib import Path
 
 RACINE = Path(__file__).resolve().parent.parent
-SOURCE = RACINE / "design-system" / "tokens.json"
+SOCLE = RACINE / "design-system" / "socle" / "tokens.json"
+PROJET = RACINE / "design-system" / "projet" / "tokens.json"
 SORTIE = RACINE / "design-system" / "build" / "tokens.css"
 ALIAS = re.compile(r"^\{([^}]+)\}$")
 
@@ -71,29 +81,63 @@ def contraste(a: str, b: str) -> float:
     return (la + 0.05) / (lb + 0.05)
 
 
-def main():
+def charger(chemin: Path, obligatoire=True):
+    if not chemin.exists():
+        if obligatoire:
+            print(f"{chemin.relative_to(RACINE)} manque.", file=sys.stderr)
+            sys.exit(1)
+        return {}
     try:
-        donnees = json.loads(SOURCE.read_text(encoding="utf-8"))
+        return json.loads(chemin.read_text(encoding="utf-8"))
     except json.JSONDecodeError as e:
-        print(f"tokens.json invalide : {e}", file=sys.stderr)
+        print(f"{chemin.relative_to(RACINE)} invalide : {e}", file=sys.stderr)
         sys.exit(1)
 
-    tokens = aplatir(donnees)
+
+def main():
+    socle = charger(SOCLE)
+    projet = charger(PROJET, obligatoire=False)
+    ext_socle = socle.get("$extensions", {})
+    ext_projet = projet.get("$extensions", {})
+    version = ext_socle.get("trame.socle", {}).get("version", "?")
+    surchargeables = ext_socle.get("trame.surchargeable", [])
+
+    tokens = aplatir(socle)
+    surcharges = aplatir(projet)
+    refus = []
+    for chemin, (val, _typ) in surcharges.items():
+        if chemin not in tokens:
+            refus.append(f"{chemin} n'existe pas dans Socle : la charte ne crée pas de token "
+                         f"(nom à corriger, ou évolution de Socle à décider).")
+        elif not any(chemin == g or chemin.startswith(g + ".") for g in surchargeables):
+            refus.append(f"{chemin} n'est pas surchargeable (Socle autorise : {', '.join(surchargeables)}).")
+        else:
+            tokens[chemin] = (val, tokens[chemin][1])
+    if refus:
+        print("Charte du projet refusée (design-system/projet/tokens.json) :", file=sys.stderr)
+        for r in refus:
+            print("  ✗ " + r, file=sys.stderr)
+        sys.exit(1)
     for chemin, (val, _) in tokens.items():
         if isinstance(val, str) and ALIAS.match(val) and ALIAS.match(val).group(1) not in tokens:
             print(f"Alias inconnu dans {chemin} : {val}", file=sys.stderr)
             sys.exit(1)
 
-    lignes = ["/* Généré par scripts/build_tokens.py depuis tokens.json — ne pas modifier à la main. */", ":root {"]
+    lignes = [f"/* Généré par scripts/build_tokens.py : Socle {version} + charte du projet "
+              f"({len(surcharges)} surcharge(s)). Ne pas modifier à la main. */", ":root {"]
     for chemin, (val, typ) in tokens.items():
-        lignes.append(f"  {nom_css(chemin)}: {valeur_css(val, typ)};")
+        marque = "  /* charte */" if chemin in surcharges else ""
+        lignes.append(f"  {nom_css(chemin)}: {valeur_css(val, typ)};{marque}")
     lignes.append("}")
     SORTIE.parent.mkdir(parents=True, exist_ok=True)
     SORTIE.write_text("\n".join(lignes) + "\n", encoding="utf-8")
-    print(f"{len(tokens)} tokens → {SORTIE.relative_to(RACINE)}")
+    print(f"Socle {version} : {len(tokens)} tokens, dont {len(surcharges)} surchargé(s) par la charte → {SORTIE.relative_to(RACINE)}")
+    for chemin in surcharges:
+        print(f"  · {chemin} = {valeur_css(*tokens[chemin])}")
 
     echecs = 0
-    for avant, fond, mini in donnees.get("$extensions", {}).get("trame.contrastes", []):
+    paires = ext_socle.get("trame.contrastes", []) + ext_projet.get("trame.contrastes", [])
+    for avant, fond, mini in paires:
         try:
             r = contraste(resoudre(avant, tokens), resoudre(fond, tokens))
         except (KeyError, ValueError) as e:

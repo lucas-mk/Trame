@@ -25,4 +25,4 @@ _Quel résultat pour qui, en 2 phrases._
 _Lots, équipes ou systèmes._
 
 ## Références UX
-Les écrans du lot utilisent uniquement le design system (`design-system/`). Toute différence avec la maquette est justifiée.
+Les écrans du lot utilisent uniquement Socle et la charte du projet (`design-system/`). Toute différence avec la maquette est justifiée.

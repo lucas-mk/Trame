@@ -1,0 +1,4 @@
+/* Composants propres au projet — en complément de Socle (../socle/components.css).
+   Vide par défaut. Un composant n'arrive ici qu'après une décision (DEC) « composant projet » :
+   déclaré dans catalogue.md, construit uniquement avec les variables de ../build/tokens.css,
+   préfixe ui- conservé. S'il sert à d'autres projets, il est à remonter dans Socle. */

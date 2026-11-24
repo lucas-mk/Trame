@@ -11,7 +11,7 @@ Tu relis `cadrage/` et `mockups/` en tant qu'expert·e UX et accessibilité. Tu 
 - Parcours : étapes inutiles, retour en arrière possible, reprise après interruption, cohérence avec le parcours actuel ?
 - Maquettes HTML : titres hiérarchisés (un seul h1), libellés de formulaire associés, boutons vs liens, ordre de tabulation logique, focus visible, cibles ≥ 24×24 px, information non portée par la couleur seule, textes alternatifs.
 - États prévus : vide, chargement, erreur (message qui dit quoi faire), succès ?
-- Contrastes des tokens (texte 4,5:1, grands textes et composants 3:1) : vérifie dans `design-system/tokens.json`.
+- Contrastes des tokens (texte 4,5:1, grands textes et composants 3:1) : vérifie dans `design-system/projet/tokens.json` (charte) et `design-system/socle/tokens.json` (base) ; les valeurs finales sont dans `design-system/build/tokens.css`.
 - Les hypothèses HY sont-elles testables et testées avec les bons profils ?
 
 ## Sortie

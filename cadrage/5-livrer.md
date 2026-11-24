@@ -9,7 +9,7 @@ Règles issues des NFR et du design system (texte pour `/speckit.constitution`).
 
 | Règle | Source (NFR / design system) |
 |-------|------------------------------|
-| Interface : uniquement `design-system/build/tokens.css`, `components/components.css` et les classes `ui-*` du catalogue ; aucune valeur en dur | design system |
+| Interface : uniquement `design-system/build/tokens.css`, les CSS et les classes `ui-*` de Socle et du projet (`design-system/socle/`, `design-system/projet/`) ; aucune valeur en dur ; Socle non modifié | design system |
 
 ## Avancement par lot
 

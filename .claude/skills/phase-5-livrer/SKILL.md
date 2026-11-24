@@ -11,7 +11,7 @@ Document : `cadrage/5-livrer.md`. Prérequis : DEC de go dans `decisions.md`.
 Après `specify init . --ai claude`, rédige le texte pour `/speckit.constitution` à partir de :
 - toutes les NFR-xx (une règle vérifiable par NFR) ;
 - **la règle design system**, toujours incluse :
-  > L'interface utilise exclusivement `design-system/build/tokens.css`, `design-system/components/components.css` et les classes `ui-*` de `design-system/catalogue.md`. Aucune valeur de couleur, d'espacement ou de typographie en dur. Un composant manquant est ajouté au design system (catalogue + CSS + showcase) avant d'être utilisé.
+  > L'interface utilise exclusivement `design-system/build/tokens.css` (Socle + charte du projet), `design-system/socle/components.css`, `design-system/projet/components.css` et les classes `ui-*` des catalogues `design-system/socle/catalogue.md` et `design-system/projet/catalogue.md`. Aucune valeur de couleur, d'espacement ou de typographie en dur. Socle ne se modifie pas dans le produit : un composant manquant est ajouté dans `design-system/projet/` (catalogue + CSS) après décision, ou remonté dans Socle.
 
 ## 2. Un brief par lot
 Pour chaque WP validé, écris `cadrage/briefs/WP-xx.md` à partir de `cadrage/briefs/_gabarit.md` : objectif, BN, PR (acteurs), JR et UX (scénarios), NFR, périmètre, critères d'acceptation, dépendances, DEC et Q utiles. L'ordre suit les dépendances et la priorité ; je valide le découpage.

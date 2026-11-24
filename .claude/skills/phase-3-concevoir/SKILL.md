@@ -27,7 +27,7 @@ Les maquettes vivent dans `mockups/vN/`, N étant la version indiquée dans `3-c
 
 ## Produire une maquette
 1. Transcris l'entrée : objectif de l'écran, FN portées, zones, éléments, actions, navigation, états (vide, chargement, erreur, succès). Pose des questions sur tout ce qui est illisible ou ambigu, ne devine jamais.
-2. Associe chaque élément à un composant de `design-system/catalogue.md`. Un composant manquant → Q-xx.
+2. Associe chaque élément à un composant de `design-system/socle/catalogue.md` ou `design-system/projet/catalogue.md`. Un composant manquant → Q-xx, puis je décide (DEC) : **composant projet** (ajouté dans `design-system/projet/`) ou **évolution de Socle** (à faire dans la source de Socle).
 3. Pars de `mockups/_gabarit/ecran.html` et écris `mockups/vN/UX-xx-nom.html`, avec uniquement des classes `ui-*` du catalogue (le hook vérifie). Contenu métier inconnu → « À confirmer ».
 4. **Rends le parcours cliquable** : chaque action qui fait avancer un parcours est un lien `<a href="UX-yy-nom.html">` vers l'écran suivant (classe `ui-btn` s'il a l'apparence d'un bouton). Jamais `href="#"` (le hook le refuse) : si l'écran cible n'est pas encore conçu, pointe vers `index.html` et crée une Q-xx.
 5. Tiens à jour `mockups/vN/index.html` (gabarit `mockups/_gabarit/index.html`) : un point de départ par parcours. Chaque écran doit être atteignable depuis ce sommaire.
@@ -35,8 +35,8 @@ Les maquettes vivent dans `mockups/vN/`, N étant la version indiquée dans `3-c
 7. Taille L : ajoute les états d'erreur et vides dans la même page (sections séparées).
 8. Lance `python3 scripts/verifier_liens.py` : liens cassés, écrans orphelins et liens morts doivent être à zéro avant un test.
 
-## Synchroniser le design system depuis Figma
-Sur demande, lis les variables Figma (couleurs, typo, espacements, rayons) et mets à jour `design-system/tokens.json` au format DTCG (`$value`, `$type`). Lance ensuite `python3 scripts/build_tokens.py`. Les écarts de nommage deviennent des Q-xx.
+## Apparence du projet
+Les maquettes utilisent Socle habillé par la charte du projet. Pour appliquer ou changer la charte (description, fichiers de `references/charte/`, URL, Figma), utilise la commande `/kit-ui` : elle ne touche qu'à `design-system/projet/tokens.json`. Avant la première maquette, demande-moi si l'on garde l'apparence neutre de Socle ou si l'on applique une charte ; pour une première vague de test centrée sur le parcours, le neutre suffit.
 
 ## Définition de fini
 En bas de `3-concevoir.md`. Lance `python3 scripts/trace.py --phase 3`.

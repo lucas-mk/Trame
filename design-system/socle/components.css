@@ -1,5 +1,6 @@
-/* Composants Trame — uniquement des variables de build/tokens.css, aucune valeur de couleur en dur.
-   Utilisés à l'identique dans les maquettes (mockups/) et en production. */
+/* Socle — composants communs à tous les projets. Uniquement des variables de ../build/tokens.css,
+   aucune valeur de couleur en dur. Utilisés à l'identique dans les maquettes (mockups/) et en production.
+   Ne pas modifier dans un projet : voir design-system/README.md. */
 
 *, *::before, *::after { box-sizing: border-box; }
 

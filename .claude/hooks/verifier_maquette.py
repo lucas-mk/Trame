@@ -40,8 +40,11 @@ def main():
         p.relative_to(racine / "mockups")
     except ValueError:
         sys.exit(0)
-    catalogue = racine / "design-system" / "catalogue.md"
-    autorisees = set(CLASSE_CATALOGUE.findall(catalogue.read_text(encoding="utf-8"))) if catalogue.exists() else set()
+    autorisees = set()
+    for couche in ("socle", "projet"):
+        catalogue = racine / "design-system" / couche / "catalogue.md"
+        if catalogue.exists():
+            autorisees |= set(CLASSE_CATALOGUE.findall(catalogue.read_text(encoding="utf-8")))
 
     html = re.sub(r"<!--.*?-->", "", p.read_text(encoding="utf-8"), flags=re.S)  # les commentaires ne comptent pas
     problemes = []
@@ -54,7 +57,7 @@ def main():
     if inconnues:
         problemes.append(
             "Classes hors catalogue : " + ", ".join(sorted(inconnues))
-            + ". Utilise un composant de design-system/catalogue.md ou crée une Q-xx « composant manquant »."
+            + ". Utilise un composant de design-system/socle/catalogue.md ou projet/catalogue.md, sinon crée une Q-xx « composant manquant »."
         )
 
     for bloc in STYLE_BLOC.findall(html) + STYLE_ATTR.findall(html):

@@ -7,6 +7,8 @@ Règles :
   « Réouverture » qui cite ce fichier.
 - Passer un document à `statut: validé` exige une ligne « Validation » qui cite ce fichier
   dans `decisions.md`.
+- Socle (`design-system/socle/`) ne se modifie pas dans un projet : la charte va dans
+  `design-system/projet/tokens.json`, un composant propre au projet dans `design-system/projet/`.
 Code de sortie 2 = action bloquée, le message est renvoyé à Claude.
 """
 import json
@@ -76,6 +78,13 @@ def main():
         rel = p.relative_to(racine)
     except ValueError:
         sys.exit(0)
+    if rel.parts[:2] == ("design-system", "socle"):
+        bloquer(
+            f"{rel} fait partie de Socle, commun à tous les projets : il ne se modifie pas ici. "
+            "Apparence (couleurs, polices, arrondis, ombres, espacements) : design-system/projet/tokens.json via /kit-ui. "
+            "Composant propre au projet : Q-xx, puis DEC « composant projet » et design-system/projet/. "
+            "Évolution utile à tous : la noter (DEC « évolution de Socle ») pour la faire dans la source de Socle."
+        )
     if rel.parts[:1] != ("cadrage",) or p.suffix != ".md" or p.name == "decisions.md":
         sys.exit(0)
 
