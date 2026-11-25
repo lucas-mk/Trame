@@ -14,4 +14,6 @@ Explication complète dans le README principal, section 9 « Le design system : 
 | `build/tokens.css` | Résultat | Fusion Socle + charte, générée par `scripts/build_tokens.py` | Généré, ne pas modifier |
 | `build/manifest.json` | Résultat | Inventaire des composants (classes, rôle, règles, modificateurs) et des tokens, consulté par Claude avant de maquetter et par le hook ; généré par `scripts/build_manifest.py`, qui vérifie aussi que catalogues et CSS concordent | Généré, ne pas modifier |
 
+Source de Socle : le dépôt [lucas-mk/Socle](https://github.com/lucas-mk/Socle). `socle/` est une copie d'une version publiée, mise à jour d'un bloc (procédure dans le README principal, section 9).
+
 Ordre de chargement dans une page : `build/tokens.css`, `socle/components.css`, `projet/components.css`.

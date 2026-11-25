@@ -262,11 +262,23 @@ Un script génère `design-system/build/manifest.json` : la liste exacte des com
 1. La maquette en a besoin : en exploration, Claude peut l'esquisser en le signalant « Hors kit » ; sinon il crée une question.
 2. Tu décides :
    - **composant projet** : propre à ce projet, il est ajouté dans `design-system/projet/` ;
-   - **évolution de Socle** : utile à tous tes projets, il est ajouté à Socle, puis Socle est mis à jour dans le projet.
+   - **évolution de Socle** : utile à tous tes projets, il est ajouté dans le dépôt Socle, une nouvelle version est publiée, puis Socle est mis à jour dans le projet.
 
-### Mettre Socle à jour, ou utiliser le tien
+### D'où vient Socle, et comment le mettre à jour
 
-Socle porte un numéro de version (rappelé en tête de `design-system/build/tokens.css`). Pour passer à une nouvelle version, ou pour remplacer le Socle fourni par ton propre design system : remplace le contenu de `design-system/socle/` (à la main, Claude n'a pas le droit d'y toucher), puis relance les deux scripts de préparation. La charte du projet est conservée ; si une valeur qu'elle modifie n'existe plus dans Socle, le script le signale. Garde dans `socle/tokens.json` les blocs `$extensions` (version, groupes modifiables par la charte, contrôles de contraste).
+Socle a son propre dépôt : **[lucas-mk/Socle](https://github.com/lucas-mk/Socle)**. C'est sa source officielle : c'est là, et seulement là, qu'il évolue (nouveau composant, correction), avec un numéro de version et un historique des changements. Le dossier `design-system/socle/` d'un projet n'est qu'une copie d'une version donnée ; Claude n'a pas le droit d'y toucher.
+
+Pour passer un projet à une nouvelle version de Socle (version notée en tête de `design-system/build/tokens.css`), dans le dossier du projet :
+
+```bash
+git clone --depth 1 --branch v1.0.0 https://github.com/lucas-mk/Socle /tmp/socle   # la version voulue
+rm -rf design-system/socle
+cp -r /tmp/socle/socle design-system/socle
+python3 scripts/build_tokens.py
+python3 scripts/build_manifest.py
+```
+
+La charte du projet est conservée. Si une valeur qu'elle modifie n'existe plus dans Socle, ou si un contraste devient insuffisant, les scripts le signalent. Le README du dépôt Socle explique ce que signifie chaque type de version (correctif, ajout, changement cassant).
 
 ### Les contrôles automatiques
 
