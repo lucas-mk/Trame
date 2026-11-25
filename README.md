@@ -337,7 +337,7 @@ Trois niveaux, qui n'avancent pas au même rythme :
         Socle (dépôt lucas-mk/Socle)        les composants         change rarement, avec soin
            ▲ remontées       │ nouvelles versions
            │                 ▼
-        Trame UX (ce dépôt)                 la méthode et les outils   change entre deux projets
+        Trame (ce dépôt)                 la méthode et les outils   change entre deux projets
            ▲ retours         │ copie au démarrage, mises à jour
            │                 ▼
    Projet A    Projet B    Projet C …       charte, cadrage, maquettes, tests   change tous les jours
@@ -345,23 +345,23 @@ Trois niveaux, qui n'avancent pas au même rythme :
 
 ### Ce qui reste dans un projet
 
-Chaque projet part d'une copie de Trame UX et d'une version de Socle. Tout ce qui lui est propre y reste : sa charte, son cadrage, ses maquettes, ses tests, ses composants projet. Un projet n'impose jamais rien aux autres.
+Chaque projet part d'une copie de Trame et d'une version de Socle. Tout ce qui lui est propre y reste : sa charte, son cadrage, ses maquettes, ses tests, ses composants projet. Un projet n'impose jamais rien aux autres.
 
 ### Ce qui remonte : le retour d'expérience
 
 En fin de projet, tape `/retour-experience`. Claude rassemble ce qui pourrait remonter (éléments faits à la main dans les maquettes, composants projet, décisions « évolution de Socle », documents rouverts, vagues de test « itérer », questions restées ouvertes), te pose quelques questions, et tu décides ligne par ligne :
 
 - **vers Socle** : un composant fait à la main dans un seul projet reste un composant projet ; **s'il revient dans un deuxième projet, il entre dans Socle**. Socle grossit ainsi avec ce qui sert vraiment ;
-- **vers Trame UX** : une question qui manquait dans une phase, une règle trop stricte ou trop lâche, un gabarit à améliorer.
+- **vers Trame** : une question qui manquait dans une phase, une règle trop stricte ou trop lâche, un gabarit à améliorer.
 
 Claude rédige la demande prête à traiter dans le dépôt concerné ; il ne modifie ni Socle ni le kit depuis un projet.
 
 ### Ce qui redescend : les versions
 
-Socle et Trame UX ont chacun un numéro de version (X.Y.Z) et un historique (`CHANGELOG.md`). Un projet ne reçoit rien automatiquement, et c'est voulu : il ne doit pas changer sous tes pieds en pleine vague de test. Tu mets à jour quand ça t'arrange, par exemple entre deux phases :
+Socle et Trame ont chacun un numéro de version (X.Y.Z) et un historique (`CHANGELOG.md`). Un projet ne reçoit rien automatiquement, et c'est voulu : il ne doit pas changer sous tes pieds en pleine vague de test. Tu mets à jour quand ça t'arrange, par exemple entre deux phases :
 
 - **Socle** : voir la section 9, « D'où vient Socle, et comment le mettre à jour ».
-- **Trame UX** : la version du projet est notée dans `cadrage/projet.md`. Pour passer à une nouvelle version :
+- **Trame** : la version du projet est notée dans `cadrage/projet.md`. Pour passer à une nouvelle version :
   ```bash
   python3 scripts/mettre_a_jour_trame.py --version v1.1.0              # aperçu de ce qui change
   python3 scripts/mettre_a_jour_trame.py --version v1.1.0 --appliquer  # mise à jour
@@ -372,7 +372,7 @@ Un projet terminé peut très bien rester sur ses versions d'origine.
 
 ### Publier une nouvelle version du kit
 
-Après une amélioration de Trame UX : mets à jour `VERSION` et `CHANGELOG.md` (ce qui change, et ce qu'un projet en cours doit faire), puis publie une version sur GitHub avec l'étiquette `vX.Y.Z` (« Releases », « Draft a new release », « Publish release »). Mêmes règles de numérotation que Socle : correctif (Z), ajout (Y), changement cassant (X).
+Après une amélioration de Trame : mets à jour `VERSION` et `CHANGELOG.md` (ce qui change, et ce qu'un projet en cours doit faire), puis publie une version sur GitHub avec l'étiquette `vX.Y.Z` (« Releases », « Draft a new release », « Publish release »). Mêmes règles de numérotation que Socle : correctif (Z), ajout (Y), changement cassant (X).
 
 ---
 
@@ -388,7 +388,7 @@ Après une amélioration de Trame UX : mets à jour `VERSION` et `CHANGELOG.md` 
 | `/challenge [relecteurs]` | Relecture par les experts simulés, synthèse triée par gravité (ex. `/challenge archi securite`) |
 | `/export` | Synthèse lisible pour le sponsor, dans `exports/` |
 | `/kit-ui [source]` | Applique la charte du projet : description, `references/charte/`, site, lien Figma, ou `neutre` |
-| `/retour-experience` | En fin de projet : ce qui doit remonter vers Socle ou vers Trame UX |
+| `/retour-experience` | En fin de projet : ce qui doit remonter vers Socle ou vers Trame |
 
 Pour le reste, parle normalement : « on attaque la phase 3 », « propose-moi trois variantes de l'écran de réservation », « voici mes notes de la séance avec P2 ».
 

@@ -31,7 +31,7 @@ En fin de projet, ou quand je le demande (`/retour-experience`) :
 2. Pour chaque candidat vers Socle, demande-moi s'il est déjà apparu dans un autre projet. Règle : un seul projet → il reste composant projet ; deux projets ou plus → il entre dans Socle.
 3. Pour la méthode, pose-moi 3 questions : ce qui m'a ralenti, ce qui a manqué, ce qui a le mieux servi. Rattache chaque réponse à une phase, une règle, un gabarit ou un script.
 4. Remplis la section « Retour d'expérience » de `5-livrer.md` ; je décide de chaque ligne.
-5. Pour chaque décision de remontée, rédige la demande prête à coller : pour Socle, la description du composant (rôle, règles, variantes, exemple) à traiter dans le dépôt Socle ; pour Trame UX, le changement proposé à faire dans le dépôt du kit. Tu ne modifies ni Socle ni le kit depuis le projet.
+5. Pour chaque décision de remontée, rédige la demande prête à coller : pour Socle, la description du composant (rôle, règles, variantes, exemple) à traiter dans le dépôt Socle ; pour Trame, le changement proposé à faire dans le dépôt du kit. Tu ne modifies ni Socle ni le kit depuis le projet.
 
 ## Changement après la livraison
 D'abord `cadrage/` (DEC), puis la spec, puis on régénère le plan et les tâches. Jamais l'inverse.

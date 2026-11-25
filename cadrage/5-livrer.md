@@ -37,10 +37,10 @@ Règle : un composant fait à la main dans un seul projet reste un composant pro
 | Élément | Source | Déjà vu dans un autre projet ? | Décision (entre dans Socle / reste projet / abandonné) | Suite (version de Socle) |
 |---------|--------|--------------------------------|--------------------------------------------------------|--------------------------|
 
-### Vers Trame UX
+### Vers Trame
 Ce qui a ralenti, manqué ou servi : une question à ajouter dans une phase, une règle trop stricte ou trop lâche, un gabarit, un script.
 
-| Constat | Source (DEC, Q, phase) | Proposition | Décision | Suite (version de Trame UX) |
+| Constat | Source (DEC, Q, phase) | Proposition | Décision | Suite (version de Trame) |
 |---------|------------------------|-------------|----------|-----------------------------|
 
 ## Définition de fini
@@ -48,4 +48,4 @@ Ce qui a ralenti, manqué ou servi : une question à ajouter dans une phase, une
 - [ ] Un brief par lot validé
 - [ ] Chaque KPI a un dispositif de mesure
 - [ ] Premier relevé fait et comparé à la cible
-- [ ] Retour d'expérience fait : chaque candidat a une décision (Socle, Trame UX ou rien)
+- [ ] Retour d'expérience fait : chaque candidat a une décision (Socle, Trame ou rien)

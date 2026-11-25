@@ -1,4 +1,4 @@
-# Historique des versions de Trame UX
+# Historique des versions de Trame
 
 Une section par version, la plus récente en haut. Pour chaque version : ce qui change, et ce qu'un projet en cours doit faire pour en profiter (`python3 scripts/mettre_a_jour_trame.py`, puis les éventuelles sections à reporter dans les documents de phase).
 

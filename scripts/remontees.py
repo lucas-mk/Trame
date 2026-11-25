@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Rassemble les candidats au retour d'expérience d'un projet : ce qui pourrait remonter
-vers Socle (composants) ou vers Trame UX (la méthode et ses outils).
+vers Socle (composants) ou vers Trame (la méthode et ses outils).
 
 Sources lues, sans rien modifier :
 - mockups/**/ECARTS.md : éléments faits à la main (ui-gap) et « Doutes et propositions » ;
@@ -92,7 +92,7 @@ def main():
             print(f"| {e} | {s} | {n} |")
     else:
         print("Aucun : le projet n'a rien fait hors de Socle.")
-    print("\n### Vers Trame UX (méthode et outils)\n")
+    print("\n### Vers Trame (méthode et outils)\n")
     if trame:
         print("| Signal | Source | Question à se poser |")
         print("|--------|--------|---------------------|")

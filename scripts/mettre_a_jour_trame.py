@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Met à jour les outils d'un projet vers une nouvelle version de Trame UX, sans toucher à son contenu.
+"""Met à jour les outils d'un projet vers une nouvelle version de Trame, sans toucher à son contenu.
 
 Remplacé (les outils) : instructions de Claude, phases, commandes, relecteurs, garde-fous,
 scripts, gabarits de maquettes et de grilles, README, VERSION, CHANGELOG.
@@ -90,12 +90,12 @@ def main():
 
     source = Path(args.source).resolve() if args.source else recuperer(args.version)
     if not (source / "CLAUDE.md").exists() or not (source / "scripts").is_dir():
-        sys.exit(f"{source} ne ressemble pas au kit Trame UX.")
+        sys.exit(f"{source} ne ressemble pas au kit Trame.")
     if source == RACINE:
         sys.exit("La source est le projet lui-même.")
 
     avant, apres = lire_version(RACINE), lire_version(source)
-    print(f"Trame UX : {avant} → {apres}\n")
+    print(f"Trame : {avant} → {apres}\n")
 
     ajouts, modifs, suppressions = [], [], []
     for d in DOSSIERS_OUTILS:
@@ -146,9 +146,9 @@ def main():
     projet = RACINE / "cadrage" / "projet.md"
     if projet.exists():
         t = projet.read_text(encoding="utf-8")
-        ligne = f"| Version de Trame UX | {apres} |"
-        if re.search(r"^\| Version de Trame UX \|.*\|$", t, re.M):
-            t = re.sub(r"^\| Version de Trame UX \|.*\|$", ligne, t, flags=re.M)
+        ligne = f"| Version de Trame | {apres} |"
+        if re.search(r"^\| Version de Trame(?: UX)? \|.*\|$", t, re.M):
+            t = re.sub(r"^\| Version de Trame(?: UX)? \|.*\|$", ligne, t, flags=re.M)
         else:
             t = t.replace("| Échéance connue |", ligne + "\n| Échéance connue |", 1) if "| Échéance connue |" in t else t
         projet.write_text(t, encoding="utf-8")

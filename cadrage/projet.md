@@ -12,7 +12,7 @@ statut: brouillon
 | Phase en cours | 1 |
 | Langue de rédaction | français |
 | Échéance connue | |
-| Version de Trame UX | _remplie par /demarrer depuis `VERSION`_ |
+| Version de Trame | _remplie par /demarrer depuis `VERSION`_ |
 
 ## Équipe
 
