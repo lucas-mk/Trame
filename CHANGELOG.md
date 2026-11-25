@@ -4,6 +4,13 @@ Une section par version, la plus récente en haut. Pour chaque version : ce qui 
 
 Socle a son propre historique, dans le dépôt [lucas-mk/Socle](https://github.com/lucas-mk/Socle).
 
+## 1.0.1 — 2026-11-25
+
+- Les relecteurs de `/challenge` tournent toujours sur Sonnet (champ `model` de `.claude/agents/`), quel que soit le modèle de la session.
+- README : conseils sur le modèle à utiliser selon le moment du projet (questions fréquentes).
+
+Dans un projet en cours : `python3 scripts/mettre_a_jour_trame.py --version v1.0.1 --appliquer`. Rien à reporter dans les documents de phase.
+
 ## 1.0.0 — 2026-11-25
 
 Première version numérotée.

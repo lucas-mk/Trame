@@ -438,6 +438,9 @@ C'est le risque principal d'une IA, et Trame est construit pour le limiter : ce 
 **Et Figma ?**
 Il est optionnel. Avec le connecteur Figma, Claude peut lire un fichier (pour partir d'une maquette existante, ou reprendre les couleurs d'une charte). Les maquettes de référence restent en HTML, parce qu'elles sont cliquables, testables et construites avec les mêmes composants que le produit.
 
+**Quel modèle de Claude utiliser ?**
+Sonnet par défaut, Opus pour les moments où le jugement compte : le cadrage (phase 1), la conception des parcours, des fonctionnalités et des variantes (phase 3), et la décision de go/no-go. Haiku suffit pour les tâches simples, comme mettre des notes de séance au propre ou faire le point avec `/statut`. On change de modèle en cours de session avec la commande `/model`. Les relecteurs de `/challenge` tournent toujours sur Sonnet. Comme la traçabilité, les calculs et le respect des composants sont vérifiés par des scripts, la qualité ne repose pas uniquement sur le modèle.
+
 **Combien de temps pour prendre en main ?**
 Un petit projet fictif sur une demi-journée suffit pour comprendre le cycle. Commence en taille S.
 
