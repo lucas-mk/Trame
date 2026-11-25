@@ -4,6 +4,14 @@ Une section par version, la plus récente en haut. Pour chaque version : ce qui 
 
 Socle a son propre historique, dans le dépôt [lucas-mk/Socle](https://github.com/lucas-mk/Socle).
 
+## 1.1.0 — 2026-11-25
+
+- Embarque **Socle 1.1.0** : boutons radio et groupes de choix (`ui-radio`, `ui-fieldset`, `ui-legend`), interrupteur (`ui-switch`), fil d'Ariane (`ui-breadcrumb`), indicateur d'étapes (`ui-steps`, `ui-step`, `ui-step--done`). Détail dans l'historique de Socle.
+
+Dans un projet en cours, deux mises à jour indépendantes, à faire quand ça t'arrange :
+- les outils de Trame : `python3 scripts/mettre_a_jour_trame.py --version v1.1.0 --appliquer` ;
+- Socle : procédure de la section 9 du README, avec `v1.1.0`.
+
 ## 1.0.1 — 2026-11-25
 
 - Les relecteurs de `/challenge` tournent toujours sur Sonnet (champ `model` de `.claude/agents/`), quel que soit le modèle de la session.

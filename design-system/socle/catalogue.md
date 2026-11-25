@@ -47,6 +47,10 @@ Ce fichier fait partie de Socle : il ne se modifie pas dans un projet. Un compos
 | `ui-help` | Aide sous le champ | |
 | `ui-error` | Message d'erreur | Dit quoi faire, pas seulement ce qui ne va pas |
 | `ui-checkbox` | Case à cocher + libellé | Sur `<label>` englobant |
+| `ui-radio` | Bouton radio + libellé : un choix parmi quelques options | Sur `<label>` englobant ; les radios d'un même choix partagent `name` et sont dans un `ui-fieldset`. Au-delà de 5 options environ, préférer `ui-select` |
+| `ui-fieldset` | Groupe de cases ou de radios qui répondent à une même question | Sur `<fieldset>`, toujours avec un `ui-legend` |
+| `ui-legend` | Question posée par le groupe | Sur `<legend>` ; formulée comme une question ou un intitulé clair |
+| `ui-switch` | Interrupteur : active ou désactive un réglage, effet immédiat | Sur `<label>` englobant un `<input type="checkbox" role="switch">`. Pour un choix validé ensuite par un bouton, préférer `ui-checkbox` |
 
 ## Retours
 | Classe | Rôle | Règles |
@@ -68,6 +72,10 @@ Ce fichier fait partie de Socle : il ne se modifie pas dans un projet. Un compos
 | `ui-table` | Tableau de données | `<th scope="col">`, légende si besoin |
 | `ui-tabs` | Groupe d'onglets | `role="tablist"` |
 | `ui-tab` | Onglet | `role="tab"`, `aria-selected` |
+| `ui-breadcrumb` | Fil d'Ariane : où l'on se trouve dans un service à plusieurs niveaux | Sur `<nav aria-label="Fil d'Ariane">` contenant une `<ol>` ; la page en cours en dernier, sans lien, avec `aria-current="page"` |
+| `ui-steps` | Indicateur d'étapes d'un parcours en plusieurs écrans | Sur `<ol>` avec `aria-label` ; 3 à 6 étapes, libellés courts |
+| `ui-step` | Une étape | Étape en cours : `aria-current="step"` |
+| `ui-step--done` | Étape terminée | Ajouter un texte `ui-sr-only` « terminée » : la coche seule n'est pas lue |
 | `ui-modal` | Fenêtre modale (représentation statique) | `role="dialog"`, `aria-labelledby` |
 
 ## Maquettes uniquement

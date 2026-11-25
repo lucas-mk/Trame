@@ -272,7 +272,7 @@ Socle a son propre dépôt : **[lucas-mk/Socle](https://github.com/lucas-mk/Socl
 Pour passer un projet à une nouvelle version de Socle (version notée en tête de `design-system/build/tokens.css`), dans le dossier du projet :
 
 ```bash
-git clone --depth 1 --branch v1.0.0 https://github.com/lucas-mk/Socle /tmp/socle   # la version voulue
+git clone --depth 1 --branch v1.1.0 https://github.com/lucas-mk/Socle /tmp/socle   # la version voulue
 rm -rf design-system/socle
 cp -r /tmp/socle/socle design-system/socle
 python3 scripts/build_tokens.py

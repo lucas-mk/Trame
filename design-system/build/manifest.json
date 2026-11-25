@@ -1,6 +1,6 @@
 {
   "$description": "Inventaire généré par scripts/build_manifest.py depuis les catalogues et le CSS de design-system/socle/ et design-system/projet/. Ne pas modifier à la main.",
-  "socle_version": "1.0.0",
+  "socle_version": "1.1.0",
   "composants": {
     "ui-alert": {
       "couche": "socle",
@@ -78,6 +78,12 @@
       "regles": "",
       "modifie": "ui-badge"
     },
+    "ui-breadcrumb": {
+      "couche": "socle",
+      "famille": "Données et navigation secondaire",
+      "role": "Fil d'Ariane : où l'on se trouve dans un service à plusieurs niveaux",
+      "regles": "Sur `<nav aria-label=\"Fil d'Ariane\">` contenant une `<ol>` ; la page en cours en dernier, sans lien, avec `aria-current=\"page\"`"
+    },
     "ui-btn": {
       "couche": "socle",
       "famille": "Boutons",
@@ -140,6 +146,12 @@
       "role": "Groupe libellé + champ + aide/erreur",
       "regles": ""
     },
+    "ui-fieldset": {
+      "couche": "socle",
+      "famille": "Formulaires",
+      "role": "Groupe de cases ou de radios qui répondent à une même question",
+      "regles": "Sur `<fieldset>`, toujours avec un `ui-legend`"
+    },
     "ui-grid": {
       "couche": "socle",
       "famille": "Mise en page",
@@ -169,6 +181,12 @@
       "famille": "Formulaires",
       "role": "Libellé",
       "regles": "`for` relié à l'`id` du champ"
+    },
+    "ui-legend": {
+      "couche": "socle",
+      "famille": "Formulaires",
+      "role": "Question posée par le groupe",
+      "regles": "Sur `<legend>` ; formulée comme une question ou un intitulé clair"
     },
     "ui-link": {
       "couche": "socle",
@@ -212,6 +230,12 @@
       "role": "Conteneur de page (en-tête + contenu)",
       "regles": "Sur `body` ou le premier `div`"
     },
+    "ui-radio": {
+      "couche": "socle",
+      "famille": "Formulaires",
+      "role": "Bouton radio + libellé : un choix parmi quelques options",
+      "regles": "Sur `<label>` englobant ; les radios d'un même choix partagent `name` et sont dans un `ui-fieldset`. Au-delà de 5 options environ, préférer `ui-select`"
+    },
     "ui-row": {
       "couche": "socle",
       "famille": "Mise en page",
@@ -247,6 +271,34 @@
       "famille": "Mise en page",
       "role": "Empilement vertical espacé",
       "regles": ""
+    },
+    "ui-step": {
+      "couche": "socle",
+      "famille": "Données et navigation secondaire",
+      "role": "Une étape",
+      "regles": "Étape en cours : `aria-current=\"step\"`",
+      "modificateurs": [
+        "ui-step--done"
+      ]
+    },
+    "ui-step--done": {
+      "couche": "socle",
+      "famille": "Données et navigation secondaire",
+      "role": "Étape terminée",
+      "regles": "Ajouter un texte `ui-sr-only` « terminée » : la coche seule n'est pas lue",
+      "modifie": "ui-step"
+    },
+    "ui-steps": {
+      "couche": "socle",
+      "famille": "Données et navigation secondaire",
+      "role": "Indicateur d'étapes d'un parcours en plusieurs écrans",
+      "regles": "Sur `<ol>` avec `aria-label` ; 3 à 6 étapes, libellés courts"
+    },
+    "ui-switch": {
+      "couche": "socle",
+      "famille": "Formulaires",
+      "role": "Interrupteur : active ou désactive un réglage, effet immédiat",
+      "regles": "Sur `<label>` englobant un `<input type=\"checkbox\" role=\"switch\">`. Pour un choix validé ensuite par un bouton, préférer `ui-checkbox`"
     },
     "ui-tab": {
       "couche": "socle",

@@ -55,6 +55,24 @@
         <textarea class="ui-textarea" id="msg"></textarea>
       </div>
       <label class="ui-checkbox"><input type="checkbox"> J'accepte les conditions</label>
+      <fieldset class="ui-fieldset">
+        <legend class="ui-legend">Comment souhaitez-vous être recontacté ?</legend>
+        <label class="ui-radio"><input type="radio" name="contact" checked> Par e-mail</label>
+        <label class="ui-radio"><input type="radio" name="contact"> Par téléphone</label>
+        <label class="ui-radio"><input type="radio" name="contact"> Par courrier</label>
+      </fieldset>
+      <label class="ui-switch"><input type="checkbox" role="switch" checked> Recevoir les notifications par e-mail</label>
+      <label class="ui-switch"><input type="checkbox" role="switch"> Mode compact</label>
+    </section>
+
+    <section id="mise-en-page" class="ui-card ui-stack">
+      <h2>Mise en page et textes</h2>
+      <div class="ui-grid">
+        <div class="ui-card">Carte 1 dans une <code>ui-grid</code></div>
+        <div class="ui-card">Carte 2</div>
+        <div class="ui-card">Carte 3</div>
+      </div>
+      <p class="ui-text-small">Petit texte (<code>ui-text-small</code>), pour une mention.</p>
     </section>
 
     <section id="retours" class="ui-card ui-stack">
@@ -79,6 +97,19 @@
 
     <section id="donnees" class="ui-card ui-stack">
       <h2>Données et navigation</h2>
+      <nav class="ui-breadcrumb" aria-label="Fil d'Ariane">
+        <ol>
+          <li><a href="#">Accueil</a></li>
+          <li><a href="#">Mes demandes</a></li>
+          <li aria-current="page">Demande d'attestation</li>
+        </ol>
+      </nav>
+      <ol class="ui-steps" aria-label="Étapes de la demande">
+        <li class="ui-step ui-step--done">Coordonnées<span class="ui-sr-only"> (terminée)</span></li>
+        <li class="ui-step" aria-current="step">Justificatifs</li>
+        <li class="ui-step">Vérification</li>
+        <li class="ui-step">Envoi</li>
+      </ol>
       <div class="ui-tabs" role="tablist">
         <button class="ui-tab" role="tab" aria-selected="true">En cours</button>
         <button class="ui-tab" role="tab" aria-selected="false">Terminées</button>
