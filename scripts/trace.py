@@ -21,6 +21,7 @@ TESTS = RACINE / "tests"
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import verifier_liens  # noqa: E402
+import build_manifest  # noqa: E402
 
 ID_RE = re.compile(r"\b(BN|KPI|PR|JR|FN|NFR|UX|HY|WP|TA|CO|RK|DEC|Q)-(\d{2,3})\b")
 PRIORITE_RE = re.compile(r"\b(must|should|could|won'?t)\b", re.I)
@@ -216,6 +217,20 @@ def main():
         if cibles and not de_type("FN"):
             souple.append("Aucune fonctionnalité FN définie (3-concevoir.md) : les écrans doivent en découler.")
 
+        # Inventaire des composants : catalogues et CSS concordent
+        _manifest, e_m = build_manifest.construire()
+        erreurs.extend(e_m)
+
+        # Explorations : variantes d'écrans définis, éléments hors kit visibles dans ECARTS.md
+        explo = MOCKUPS / "explorations"
+        if explo.is_dir():
+            for f in sorted(explo.glob("UX-*.html")):
+                u = re.match(r"UX-\d{2,3}", f.name).group(0)
+                if u not in defs:
+                    alertes.append(f"mockups/explorations/{f.name} : {u} n'est pas défini dans 3-concevoir.md.")
+            if list(explo.glob("UX-*.html")) and not (explo / "ECARTS.md").exists():
+                alertes.append("mockups/explorations/ECARTS.md manque : lance python3 scripts/ecarts.py --explorations.")
+
         # Maquettes : dernière version mockups/vN/
         num_v, dossier_v = verifier_liens.derniere_version()
         presents = verifier_liens.ecrans(dossier_v) if dossier_v else {}
@@ -223,6 +238,11 @@ def main():
             e_l, a_l = verifier_liens.verifier(dossier_v)
             erreurs.extend(e_l)
             alertes.extend(a_l)
+            for f in sorted(dossier_v.glob("*.html")):
+                if re.search(r'class\s*=\s*"[^"]*\bui-gap\b', re.sub(r"<!--.*?-->", "", f.read_text(encoding="utf-8"), flags=re.S)):
+                    erreurs.append(f"mockups/v{num_v}/{f.name} contient un élément ui-gap : interdit dans une version testée.")
+            if presents and not (dossier_v / "ECARTS.md").exists():
+                alertes.append(f"mockups/v{num_v}/ECARTS.md manque : lance python3 scripts/ecarts.py --version {num_v}.")
             for u in sorted(set(presents) - set(de_type("UX"))):
                 erreurs.append(f"mockups/v{num_v}/{presents[u]} : {u} n'est pas défini dans 3-concevoir.md.")
         anciennes = sorted(f.name for f in MOCKUPS.glob("UX-*.html")) if MOCKUPS.is_dir() else []

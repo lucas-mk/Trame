@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UX-xx variante a — Nom de l'écran</title>
+  <link rel="stylesheet" href="../../design-system/build/tokens.css">
+  <link rel="stylesheet" href="../../design-system/socle/components.css">
+  <link rel="stylesheet" href="../../design-system/projet/components.css">
+  <link rel="stylesheet" href="../_outils/exploration.css">
+  <!--
+    Variante d'exploration — Trame
+    Copier dans mockups/explorations/UX-xx-a-nom.html (puis -b-, -c-…).
+    Écran : UX-xx · Variante : a · Idée testée : en une phrase
+    Règles :
+    - composants du kit d'abord (design-system/build/manifest.json) ;
+    - un élément absent du kit est permis ici seulement, entouré de
+      <div class="ui-gap" data-gap="ce que c'est">…</div> ; il sera listé dans ECARTS.md ;
+    - pas de navigation obligatoire : une variante montre une idée, pas un parcours complet.
+  -->
+</head>
+<body class="ui-page">
+  <header class="ui-header">
+    <strong>Nom du service</strong>
+  </header>
+
+  <main class="ui-main ui-stack">
+    <p class="ui-annotation">Variante a : idée testée en une phrase.</p>
+
+    <h1>Titre de l'écran</h1>
+
+    <section class="ui-card ui-stack" aria-labelledby="bloc-1">
+      <h2 id="bloc-1">Bloc principal</h2>
+      <div class="ui-gap" data-gap="frise d'étapes">
+        <p>Élément fait à la main, absent du kit.</p>
+      </div>
+      <div class="ui-row">
+        <button class="ui-btn ui-btn--primary" type="button">Action principale</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

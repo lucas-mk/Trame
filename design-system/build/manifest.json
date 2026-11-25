@@ -1,0 +1,363 @@
+{
+  "$description": "Inventaire généré par scripts/build_manifest.py depuis les catalogues et le CSS de design-system/socle/ et design-system/projet/. Ne pas modifier à la main.",
+  "socle_version": "1.0.0",
+  "composants": {
+    "ui-alert": {
+      "couche": "socle",
+      "famille": "Retours",
+      "role": "Message d'information",
+      "regles": "`role=\"status\"` ou `role=\"alert\"` si urgent",
+      "modificateurs": [
+        "ui-alert--success",
+        "ui-alert--warning",
+        "ui-alert--danger"
+      ]
+    },
+    "ui-alert--danger": {
+      "couche": "socle",
+      "famille": "Retours",
+      "role": "Erreur bloquante",
+      "regles": "",
+      "modifie": "ui-alert"
+    },
+    "ui-alert--success": {
+      "couche": "socle",
+      "famille": "Retours",
+      "role": "Confirmation",
+      "regles": "",
+      "modifie": "ui-alert"
+    },
+    "ui-alert--warning": {
+      "couche": "socle",
+      "famille": "Retours",
+      "role": "Avertissement",
+      "regles": "",
+      "modifie": "ui-alert"
+    },
+    "ui-annotation": {
+      "couche": "socle",
+      "famille": "Maquettes uniquement",
+      "role": "Note de conception visible sur la maquette",
+      "regles": "Retirée en production"
+    },
+    "ui-avatar": {
+      "couche": "socle",
+      "famille": "Contenus",
+      "role": "Initiales d'une personne",
+      "regles": "Ajouter le nom en texte à côté ou en `ui-sr-only`"
+    },
+    "ui-badge": {
+      "couche": "socle",
+      "famille": "Retours",
+      "role": "Étiquette de statut neutre",
+      "regles": "",
+      "modificateurs": [
+        "ui-badge--success",
+        "ui-badge--warning",
+        "ui-badge--danger"
+      ]
+    },
+    "ui-badge--danger": {
+      "couche": "socle",
+      "famille": "Retours",
+      "role": "Statut critique",
+      "regles": "",
+      "modifie": "ui-badge"
+    },
+    "ui-badge--success": {
+      "couche": "socle",
+      "famille": "Retours",
+      "role": "Statut positif",
+      "regles": "Le texte porte le sens, pas seulement la couleur",
+      "modifie": "ui-badge"
+    },
+    "ui-badge--warning": {
+      "couche": "socle",
+      "famille": "Retours",
+      "role": "Statut d'attention",
+      "regles": "",
+      "modifie": "ui-badge"
+    },
+    "ui-btn": {
+      "couche": "socle",
+      "famille": "Boutons",
+      "role": "Bouton secondaire (défaut)",
+      "regles": "Sur `<button>` ou `<a>` si navigation. Cible ≥ 44 px",
+      "modificateurs": [
+        "ui-btn--primary",
+        "ui-btn--ghost",
+        "ui-btn--danger"
+      ]
+    },
+    "ui-btn--danger": {
+      "couche": "socle",
+      "famille": "Boutons",
+      "role": "Action destructrice",
+      "regles": "Toujours avec confirmation",
+      "modifie": "ui-btn"
+    },
+    "ui-btn--ghost": {
+      "couche": "socle",
+      "famille": "Boutons",
+      "role": "Action discrète",
+      "regles": "",
+      "modifie": "ui-btn"
+    },
+    "ui-btn--primary": {
+      "couche": "socle",
+      "famille": "Boutons",
+      "role": "Action principale",
+      "regles": "Une seule par écran ou par zone",
+      "modifie": "ui-btn"
+    },
+    "ui-card": {
+      "couche": "socle",
+      "famille": "Contenus",
+      "role": "Bloc de contenu encadré",
+      "regles": ""
+    },
+    "ui-checkbox": {
+      "couche": "socle",
+      "famille": "Formulaires",
+      "role": "Case à cocher + libellé",
+      "regles": "Sur `<label>` englobant"
+    },
+    "ui-empty": {
+      "couche": "socle",
+      "famille": "Retours",
+      "role": "État vide",
+      "regles": "Explique pourquoi c'est vide et propose une action"
+    },
+    "ui-error": {
+      "couche": "socle",
+      "famille": "Formulaires",
+      "role": "Message d'erreur",
+      "regles": "Dit quoi faire, pas seulement ce qui ne va pas"
+    },
+    "ui-field": {
+      "couche": "socle",
+      "famille": "Formulaires",
+      "role": "Groupe libellé + champ + aide/erreur",
+      "regles": ""
+    },
+    "ui-grid": {
+      "couche": "socle",
+      "famille": "Mise en page",
+      "role": "Grille responsive de cartes",
+      "regles": ""
+    },
+    "ui-header": {
+      "couche": "socle",
+      "famille": "Mise en page",
+      "role": "Bandeau supérieur",
+      "regles": "Contient le nom du service et `ui-nav`"
+    },
+    "ui-help": {
+      "couche": "socle",
+      "famille": "Formulaires",
+      "role": "Aide sous le champ",
+      "regles": ""
+    },
+    "ui-input": {
+      "couche": "socle",
+      "famille": "Formulaires",
+      "role": "Champ texte",
+      "regles": "Erreur : `aria-invalid=\"true\"` + `aria-describedby` vers `ui-error`"
+    },
+    "ui-label": {
+      "couche": "socle",
+      "famille": "Formulaires",
+      "role": "Libellé",
+      "regles": "`for` relié à l'`id` du champ"
+    },
+    "ui-link": {
+      "couche": "socle",
+      "famille": "Contenus",
+      "role": "Lien dans un texte",
+      "regles": "Lien = navigation ; action = bouton"
+    },
+    "ui-list": {
+      "couche": "socle",
+      "famille": "Contenus",
+      "role": "Liste encadrée",
+      "regles": "Sur `<ul>`"
+    },
+    "ui-list-item": {
+      "couche": "socle",
+      "famille": "Contenus",
+      "role": "Élément de liste",
+      "regles": "Sur `<li>`"
+    },
+    "ui-main": {
+      "couche": "socle",
+      "famille": "Mise en page",
+      "role": "Zone de contenu centrée",
+      "regles": "Sur `<main>`, un seul par page"
+    },
+    "ui-modal": {
+      "couche": "socle",
+      "famille": "Données et navigation secondaire",
+      "role": "Fenêtre modale (représentation statique)",
+      "regles": "`role=\"dialog\"`, `aria-labelledby`"
+    },
+    "ui-nav": {
+      "couche": "socle",
+      "famille": "Mise en page",
+      "role": "Navigation principale",
+      "regles": "Lien actif : `aria-current=\"page\"`"
+    },
+    "ui-page": {
+      "couche": "socle",
+      "famille": "Mise en page",
+      "role": "Conteneur de page (en-tête + contenu)",
+      "regles": "Sur `body` ou le premier `div`"
+    },
+    "ui-row": {
+      "couche": "socle",
+      "famille": "Mise en page",
+      "role": "Alignement horizontal qui passe à la ligne",
+      "regles": ""
+    },
+    "ui-select": {
+      "couche": "socle",
+      "famille": "Formulaires",
+      "role": "Liste déroulante",
+      "regles": ""
+    },
+    "ui-skeleton": {
+      "couche": "socle",
+      "famille": "Retours",
+      "role": "Chargement",
+      "regles": ""
+    },
+    "ui-spacer": {
+      "couche": "socle",
+      "famille": "Mise en page",
+      "role": "Pousse les éléments suivants à droite (dans `ui-row`)",
+      "regles": ""
+    },
+    "ui-sr-only": {
+      "couche": "socle",
+      "famille": "Accessibilité",
+      "role": "Texte lu par les lecteurs d'écran, invisible",
+      "regles": ""
+    },
+    "ui-stack": {
+      "couche": "socle",
+      "famille": "Mise en page",
+      "role": "Empilement vertical espacé",
+      "regles": ""
+    },
+    "ui-tab": {
+      "couche": "socle",
+      "famille": "Données et navigation secondaire",
+      "role": "Onglet",
+      "regles": "`role=\"tab\"`, `aria-selected`"
+    },
+    "ui-table": {
+      "couche": "socle",
+      "famille": "Données et navigation secondaire",
+      "role": "Tableau de données",
+      "regles": "`<th scope=\"col\">`, légende si besoin"
+    },
+    "ui-tabs": {
+      "couche": "socle",
+      "famille": "Données et navigation secondaire",
+      "role": "Groupe d'onglets",
+      "regles": "`role=\"tablist\"`"
+    },
+    "ui-text-muted": {
+      "couche": "socle",
+      "famille": "Contenus",
+      "role": "Texte secondaire",
+      "regles": "Jamais pour une info essentielle seule"
+    },
+    "ui-text-small": {
+      "couche": "socle",
+      "famille": "Contenus",
+      "role": "Petit texte",
+      "regles": ""
+    },
+    "ui-textarea": {
+      "couche": "socle",
+      "famille": "Formulaires",
+      "role": "Texte long",
+      "regles": ""
+    },
+    "ui-todo": {
+      "couche": "socle",
+      "famille": "Maquettes uniquement",
+      "role": "Contenu « À confirmer »",
+      "regles": "Retiré en production"
+    },
+    "ui-toolbar": {
+      "couche": "socle",
+      "famille": "Mise en page",
+      "role": "Barre d'actions et de filtres au-dessus d'un contenu",
+      "regles": ""
+    }
+  },
+  "tokens": {
+    "color.bg": "--color-bg",
+    "color.surface": "--color-surface",
+    "color.border": "--color-border",
+    "color.border-strong": "--color-border-strong",
+    "color.text": "--color-text",
+    "color.text-muted": "--color-text-muted",
+    "color.primary": "--color-primary",
+    "color.primary-hover": "--color-primary-hover",
+    "color.primary-soft": "--color-primary-soft",
+    "color.on-primary": "--color-on-primary",
+    "color.success": "--color-success",
+    "color.success-soft": "--color-success-soft",
+    "color.warning": "--color-warning",
+    "color.warning-soft": "--color-warning-soft",
+    "color.danger": "--color-danger",
+    "color.danger-soft": "--color-danger-soft",
+    "color.focus": "--color-focus",
+    "color.annotation": "--color-annotation",
+    "color.annotation-soft": "--color-annotation-soft",
+    "font.family.base": "--font-family-base",
+    "font.family.mono": "--font-family-mono",
+    "font.size.xs": "--font-size-xs",
+    "font.size.sm": "--font-size-sm",
+    "font.size.md": "--font-size-md",
+    "font.size.lg": "--font-size-lg",
+    "font.size.xl": "--font-size-xl",
+    "font.size.2xl": "--font-size-2xl",
+    "font.weight.regular": "--font-weight-regular",
+    "font.weight.medium": "--font-weight-medium",
+    "font.weight.bold": "--font-weight-bold",
+    "font.line-height.tight": "--font-line-height-tight",
+    "font.line-height.base": "--font-line-height-base",
+    "space.1": "--space-1",
+    "space.2": "--space-2",
+    "space.3": "--space-3",
+    "space.4": "--space-4",
+    "space.5": "--space-5",
+    "space.6": "--space-6",
+    "space.7": "--space-7",
+    "space.8": "--space-8",
+    "radius.sm": "--radius-sm",
+    "radius.md": "--radius-md",
+    "radius.lg": "--radius-lg",
+    "radius.full": "--radius-full",
+    "shadow.sm": "--shadow-sm",
+    "shadow.md": "--shadow-md",
+    "size.target-min": "--size-target-min",
+    "size.content-max": "--size-content-max"
+  },
+  "tokens_surchargeables": [
+    "color",
+    "font.family",
+    "font.weight",
+    "radius",
+    "shadow",
+    "space"
+  ],
+  "fichiers_a_lier": [
+    "design-system/build/tokens.css",
+    "design-system/socle/components.css",
+    "design-system/projet/components.css"
+  ]
+}

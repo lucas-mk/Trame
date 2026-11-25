@@ -1,6 +1,6 @@
 # Design system : Socle + charte du projet
 
-Explication complète dans le README principal, section « Design system : Socle + charte du projet ».
+Explication complète dans le README principal, section 9 « Le design system : Socle + charte du projet ».
 
 | Fichier | Couche | Rôle | Modifié par |
 |---------|--------|------|-------------|
@@ -12,5 +12,6 @@ Explication complète dans le README principal, section « Design system : Socle
 | `projet/charte.md` | Charte | Origine de chaque valeur, écarts avec la charte | `/kit-ui` |
 | `projet/components.css`, `projet/catalogue.md` | Charte | Composants propres au projet (vides par défaut) | Après une DEC « composant projet » |
 | `build/tokens.css` | Résultat | Fusion Socle + charte, générée par `scripts/build_tokens.py` | Généré, ne pas modifier |
+| `build/manifest.json` | Résultat | Inventaire des composants (classes, rôle, règles, modificateurs) et des tokens, consulté par Claude avant de maquetter et par le hook ; généré par `scripts/build_manifest.py`, qui vérifie aussi que catalogues et CSS concordent | Généré, ne pas modifier |
 
 Ordre de chargement dans une page : `build/tokens.css`, `socle/components.css`, `projet/components.css`.

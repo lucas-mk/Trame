@@ -10,10 +10,11 @@ Document : `cadrage/3-concevoir.md`. Validation : sponsor + tech lead.
 ## Ordre de travail
 1. **Parcours cibles JR-xx** à partir des parcours actuels et des BN : étapes, gain attendu par rapport à l'actuel, PR, BN.
 2. **Fonctionnalités par étape FN-xx** : pour chaque étape de chaque parcours cible, ce que l'utilisateur doit pouvoir faire et les informations dont il a besoin à ce moment-là (une ligne par étape, ou plusieurs si l'étape en demande). Sur la ligne : JR, BN. Une information dont la source est inconnue (qui la saisit, d'où elle vient) devient une Q-xx. Propose le tableau et **attends ma confirmation**.
-3. **Liste des écrans UX-xx** déduite des FN : un écran regroupe les FN d'une ou plusieurs étapes ; chaque FN est portée par au moins un écran. Propose-la et **attends ma confirmation** avant toute maquette.
-4. **Maquettes** (voir ci-dessous).
-5. **Hypothèses HY-xx** : chaque usage incertain (« les utilisateurs trouveront le filtre », « ils acceptent de créer un compte ») avec comment le tester.
-6. **Lots WP-xx** : un lot = une tranche de valeur livrable seule, estimable en quelques semaines, avec un résultat testable. Sur la ligne : BN, PR, JR, UX, NFR, priorité, dépendances.
+3. **Liste des écrans UX-xx** déduite des FN : un écran regroupe les FN d'une ou plusieurs étapes ; chaque FN est portée par au moins un écran. Pour chaque FN, note les états à prévoir (vide, chargement, erreur, succès) : c'est ce qu'une maquette oublie le plus souvent. Propose la liste, indique les **écrans clés** à explorer, et **attends ma confirmation** avant toute maquette.
+4. **Explorations** des écrans clés (voir ci-dessous) : taille M et L ; S si je le demande.
+5. **Maquettes** de la version à tester (voir ci-dessous).
+6. **Hypothèses HY-xx** : chaque usage incertain (« les utilisateurs trouveront le filtre », « ils acceptent de créer un compte ») avec comment le tester.
+7. **Lots WP-xx** : un lot = une tranche de valeur livrable seule, estimable en quelques semaines, avec un résultat testable. Sur la ligne : BN, PR, JR, UX, NFR, priorité, dépendances.
 
 ## Entrées acceptées (toutes optionnelles), nommées `UX-xx-nom`
 - Croquis : `references/ux/croquis/UX-xx-nom.png`
@@ -21,6 +22,17 @@ Document : `cadrage/3-concevoir.md`. Validation : sponsor + tech lead.
 - Prototype HTML : `references/ux/prototypes/UX-xx-nom/index.html`
 - **Figma** : si le connecteur Figma est disponible, lis le frame (contexte de design, capture). Sinon, demande une capture.
 - Aucune entrée : conçois à partir du parcours (type « IA »).
+
+## Avant toute maquette : consulter l'inventaire
+Lis `design-system/build/manifest.json` au début de chaque session de maquettage : c'est la liste fermée des composants (classes, rôle, règles, modificateurs), générée depuis le code. Ne travaille pas de mémoire. Choisis dans cette liste, n'invente pas.
+
+## Explorer avant de converger
+Comparer plusieurs versions côte à côte donne de meilleurs écrans qu'en retoucher une seule.
+1. Pour chaque écran clé, propose 2 ou 3 idées **réellement différentes** (organisation, ordre des étapes, mode de saisie…), une phrase chacune. J'en retiens 2 ou 3.
+2. Écris chaque variante dans `mockups/explorations/UX-xx-a-nom.html`, `-b-`, `-c-` à partir de `mockups/_gabarit/variante.html`. Kit d'abord ; un élément absent du kit est permis ici seulement, entouré de `<div class="ui-gap" data-gap="ce que c'est">` : il reste visible, en pointillés, et sera listé. Pas besoin de navigation complète.
+3. Tiens à jour `mockups/explorations/index.html` (gabarit `mockups/_gabarit/comparaison.html`) : les variantes de chaque écran côte à côte.
+4. Lance `python3 scripts/ecarts.py --explorations`, puis remplis « Doutes et propositions » dans `mockups/explorations/ECARTS.md`.
+5. Remplis le tableau « Explorations » de `3-concevoir.md` et propose un choix argumenté ; je décide (DEC). Chaque élément hors kit retenu devient une Q-xx, puis une DEC : composant projet ou évolution de Socle.
 
 ## Versions de maquettes
 Les maquettes vivent dans `mockups/vN/`, N étant la version indiquée dans `3-concevoir.md` (v1 au départ). Une version testée n'est plus modifiée : après une décision « itérer » en phase 4, copie la version dans `mockups/vN+1/`, mets à jour la version en cours dans `3-concevoir.md`, et modifie la copie. Les écrans modifiés repassent en `brouillon`.
@@ -34,6 +46,7 @@ Les maquettes vivent dans `mockups/vN/`, N étant la version indiquée dans `3-c
 6. Note la source, les FN, les composants et les écarts dans le tableau des écrans de `3-concevoir.md`. Statut : `brouillon`.
 7. Taille L : ajoute les états d'erreur et vides dans la même page (sections séparées).
 8. Lance `python3 scripts/verifier_liens.py` : liens cassés, écrans orphelins et liens morts doivent être à zéro avant un test.
+9. Lance `python3 scripts/ecarts.py` et complète « Doutes et propositions » dans `mockups/vN/ECARTS.md` : ce que tu as dû interpréter, ce que le kit ne permet pas bien, les composants qui mériteraient d'exister. Aucun `ui-gap` n'est permis dans une version testée.
 
 ## Apparence du projet
 Les maquettes utilisent Socle habillé par la charte du projet. Pour appliquer ou changer la charte (description, fichiers de `references/charte/`, URL, Figma), utilise la commande `/kit-ui` : elle ne touche qu'à `design-system/projet/tokens.json`. Avant la première maquette, demande-moi si l'on garde l'apparence neutre de Socle ou si l'on applique une charte ; pour une première vague de test centrée sur le parcours, le neutre suffit.

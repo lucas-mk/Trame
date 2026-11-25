@@ -15,6 +15,12 @@ Pour chaque étape d'un parcours cible : ce que l'utilisateur doit pouvoir faire
 | ID | Parcours | Étape | Ce que l'utilisateur doit pouvoir faire | Informations nécessaires | BN |
 |----|----------|-------|------------------------------------------|--------------------------|----|
 
+## Explorations
+Pour les écrans clés, 2 ou 3 variantes réellement différentes (pas des retouches), dans `mockups/explorations/`, comparées côte à côte sur `mockups/explorations/index.html`. Le choix est une décision.
+
+| Variantes (fichiers) | Écran | Ce qui les distingue | Choix et raison (DEC) |
+|----------------------|-------|----------------------|-----------------------|
+
 ## Écrans (UX)
 Déduits des FN : un écran regroupe les FN d'une ou plusieurs étapes. Source : croquis / capture / Figma / prototype / IA. Statut : brouillon → testé (phase 4) → validé.
 
@@ -43,6 +49,8 @@ _À compléter_
 - [ ] Chaque lot a des BN, des PR, des JR ou UX, et ses dépendances
 - [ ] Chaque étape des parcours cibles a ses FN, et chaque FN est portée par un écran
 - [ ] Chaque écran a un parcours, ses FN et une maquette (ou une raison)
+- [ ] Écrans clés explorés en variantes (taille M et L), choix tracé en DEC
+- [ ] Aucun élément hors kit (`ui-gap`) dans la version en cours ; `ECARTS.md` à jour et chaque écart traité (Q ou DEC)
 - [ ] La version en cours est cliquable de bout en bout depuis son `index.html` (`trace.py` sans erreur de liens)
 - [ ] Les usages incertains sont des HY
 - [ ] DEC « Validation de 3-concevoir.md »

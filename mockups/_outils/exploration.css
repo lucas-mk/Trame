@@ -1,0 +1,14 @@
+/* Outil de maquettage, pas un composant : chargé uniquement par les maquettes de mockups/explorations/.
+   .ui-gap entoure un élément fait à la main, absent du kit ; data-gap dit ce que c'est.
+   Interdit dans une version testée (mockups/vN/) : le hook le refuse. */
+.ui-gap { position: relative; outline: 2px dashed var(--color-annotation); outline-offset: 2px; }
+.ui-gap::before {
+  content: "Hors kit : " attr(data-gap);
+  position: absolute; top: calc(-1 * var(--space-5)); left: 0;
+  font-size: var(--font-size-sm); color: var(--color-annotation); background: var(--color-annotation-soft);
+  padding: 0 var(--space-1); border-radius: var(--radius-sm); white-space: nowrap;
+}
+
+/* Page de comparaison des variantes (mockups/explorations/index.html) */
+.exploration-comparaison { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: var(--space-4); }
+.exploration-comparaison iframe { width: 100%; height: 640px; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-bg); }

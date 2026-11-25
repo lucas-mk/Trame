@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Explorations — comparaison des variantes</title>
+  <link rel="stylesheet" href="../../design-system/build/tokens.css">
+  <link rel="stylesheet" href="../../design-system/socle/components.css">
+  <link rel="stylesheet" href="../../design-system/projet/components.css">
+  <link rel="stylesheet" href="../_outils/exploration.css">
+  <!--
+    Page de comparaison — Trame
+    Copier dans mockups/explorations/index.html. Une section par écran exploré,
+    ses variantes côte à côte pour les comparer d'un coup d'œil.
+  -->
+</head>
+<body class="ui-page">
+  <header class="ui-header">
+    <strong>Nom du service — explorations</strong>
+  </header>
+
+  <main class="ui-main ui-stack">
+    <p class="ui-annotation">Comparer les variantes côte à côte, puis choisir (DEC) avant de concevoir la version à tester.</p>
+
+    <section class="ui-stack" aria-labelledby="ux-xx">
+      <h2 id="ux-xx">UX-xx : nom de l'écran</h2>
+      <div class="exploration-comparaison">
+        <figure class="ui-stack">
+          <iframe src="UX-xx-a-nom.html" title="Variante a"></iframe>
+          <figcaption><strong>a</strong> : idée testée</figcaption>
+        </figure>
+        <figure class="ui-stack">
+          <iframe src="UX-xx-b-nom.html" title="Variante b"></iframe>
+          <figcaption><strong>b</strong> : idée testée</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

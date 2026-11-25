@@ -1,99 +1,232 @@
 # Trame
 
-Kit de projet piloté par un·e UX designer avec Claude Code : du cadrage au code, puis à la mesure, dans un seul repo.
+**Trame est un kit pour mener un projet UX du cadrage jusqu'au développement, avec un assistant IA à tes côtés.** Tu gardes la main sur toutes les décisions ; l'assistant pose les questions, rédige les documents, produit les maquettes et vérifie que rien ne se perd en route.
 
-- **5 phases** (au lieu de 8) : Cadrer → Comprendre → Concevoir → Valider → Livrer & mesurer.
-- **Profondeur adaptative** : taille S / M / L choisie au démarrage.
-- **Traçabilité vérifiée par script** (`/trace`), pas par des tableaux tenus à la main : du besoin à l'écran en passant par les fonctionnalités de chaque étape de parcours.
-- **Boucle de test outillée** : maquettes versionnées et cliquables, protocole figé avant les séances, une grille par participant, résultats comptés par script, décision accepté / itérer / abandonner.
-- **Design system en deux couches** : Socle, commun à tous les projets, habillé par la charte du projet (un seul fichier de tokens, rempli par `/kit-ui`). Mêmes composants pour les maquettes et la prod.
-- **Garde-fous automatiques** (hooks) : documents validés protégés, maquettes limitées au kit.
-- **Relecteurs en sous-agents** lancés en parallèle (`/challenge`).
-- **Export sponsor** lisible (`/export`) : personne ne relit de diff Markdown.
+Ce README s'adresse aussi à quelqu'un qui n'a encore jamais travaillé avec une IA. Si c'est ton cas, lis-le dans l'ordre : chaque section s'appuie sur la précédente.
 
-## Démarrer
+---
 
-```bash
-# 1. Créer le repo depuis ce template, puis :
-git clone <url> && cd <projet>
-python3 scripts/build_tokens.py      # génère design-system/build/tokens.css (Socle + charte du projet)
-claude                                # puis tape : /demarrer
-```
+## Sommaire
 
-Prérequis : Python 3.9+, Claude Code. Optionnel : connecteur Figma (synchro des tokens), [Spec Kit](https://github.com/github/spec-kit) pour la phase 5.
+1. [À quoi ça sert](#1-à-quoi-ça-sert)
+2. [Les notions à connaître (5 minutes)](#2-les-notions-à-connaître-5-minutes)
+3. [Installer et démarrer](#3-installer-et-démarrer)
+4. [Comment se passe le travail au quotidien](#4-comment-se-passe-le-travail-au-quotidien)
+5. [Les 5 phases du projet](#5-les-5-phases-du-projet)
+6. [Les identifiants : le fil qui relie tout](#6-les-identifiants--le-fil-qui-relie-tout)
+7. [Les maquettes : explorer, puis converger](#7-les-maquettes--explorer-puis-converger)
+8. [Les tests utilisateurs](#8-les-tests-utilisateurs)
+9. [Le design system : Socle + charte du projet](#9-le-design-system--socle--charte-du-projet)
+10. [Le passage au développement](#10-le-passage-au-développement)
+11. [Les garde-fous : ce que l'IA ne peut pas faire](#11-les-garde-fous--ce-que-lia-ne-peut-pas-faire)
+12. [Référence : commandes, scripts, dossiers](#12-référence--commandes-scripts-dossiers)
+13. [Questions fréquentes](#13-questions-fréquentes)
 
-## Les 5 phases
+---
 
-| # | Phase | Document | Produit | Validé par |
-|---|-------|----------|---------|------------|
-| 1 | Cadrer | `cadrage/1-cadrer.md` | Problème, objectifs & KPIs, besoins **BN**, parties prenantes, contraintes | Sponsor |
-| 2 | Comprendre | `cadrage/2-comprendre.md` | Profils **PR**, parcours actuels **JR**, exigences non fonctionnelles **NFR**, contraintes SI | Tech lead |
-| 3 | Concevoir | `cadrage/3-concevoir.md` | Parcours cibles **JR**, fonctionnalités par étape **FN**, écrans **UX** + maquettes cliquables (`mockups/vN/`), hypothèses **HY**, lots **WP** | Sponsor + tech lead |
-| 4 | Valider | `cadrage/4-valider.md` | Vagues de tests (tâches **TA**, grilles `tests/vague-N/`, constats **CO**), risques **RK**, estimation, go/no-go | Sponsor |
-| 5 | Livrer & mesurer | `cadrage/5-livrer.md` | Briefs Spec Kit par lot, constitution, suivi des KPIs après mise en ligne | Sponsor |
+## 1. À quoi ça sert
 
-Transverses : `cadrage/projet.md` (taille, phase en cours, équipe), `cadrage/decisions.md` (**DEC**), `cadrage/questions.md` (**Q**, questions ouvertes).
+Un projet UX produit beaucoup de choses qui doivent rester cohérentes : un besoin, des personas, des parcours, des écrans, des tests, puis des lots à développer. Dans la pratique, ces éléments vivent dans des fichiers différents et finissent par se contredire : un écran dont plus personne ne sait à quel besoin il répond, un test dont on a ajusté le critère après coup, une maquette qui utilise un bouton que les développeurs n'ont pas.
 
-Chaque phase a son skill dans `.claude/skills/` : Claude le charge quand tu dis « on attaque la phase 2 ».
+Trame règle ça de trois façons :
 
-### Taille du projet
+- **Une méthode en 5 phases**, avec pour chacune un document à remplir et une liste de ce qui doit être fait avant de passer à la suite.
+- **Un assistant IA (Claude) qui travaille dans ces documents avec toi** : il pose les questions, rédige, maquette, et propose. Tu valides.
+- **Des vérifications automatiques** : des petits programmes contrôlent que chaque écran se rattache à un besoin, que les maquettes n'utilisent que des composants existants, que les résultats de tests sont comptés sans erreur. Ce n'est pas l'IA qui se contrôle elle-même : ce sont des règles fixes.
 
-| Section | S | M | L |
-|---------|---|---|---|
-| Phase 2 : recherche utilisateur | note courte | oui | oui |
-| Phase 2 : NFR | catégories clés | toutes | toutes |
-| Phase 3 : FN | parcours principaux (alertes seulement) | tous les parcours cibles | tous les parcours cibles |
-| Phase 3 : maquettes | écrans clés | tous les écrans | tous + états |
-| Phase 4 : tests utilisateurs | optionnel (risque tracé) | 1 vague | 2 vagues |
-| Phase 4 : relecteurs | 2 | 4 | tous |
-| Phase 5 : mesure | 1 KPI | KPIs de la phase 1 | KPIs + revue à 3 mois |
+Ce que Trame produit à la fin : un cadrage complet et traçable, des maquettes cliquables testées avec des utilisateurs, et des fiches prêtes pour le développement.
 
-## Cycle d'une phase
+---
 
-1. **Questions** : Claude pose 3 à 5 questions et attend.
-2. **Rédaction** : il met à jour le document, `decisions.md` et `questions.md`.
-3. **Challenge** (optionnel) : `/challenge` ou `/challenge archi securite`.
-4. **Contrôle** : `/trace` vérifie les liens et la *définition de fini* de la phase.
-5. **Validation** : tu passes `statut: validé` dans l'en-tête du document et tu ajoutes une DEC. À partir de là, le document est protégé.
+## 2. Les notions à connaître (5 minutes)
 
-Rouvrir un document validé : dis-le à Claude. Il ajoute une DEC « Réouverture de <fichier> », puis passe le statut à `réouvert`. Le hook refuse toute autre modification d'un document validé.
+| Notion | En clair |
+|--------|----------|
+| **Claude Code** | L'assistant IA d'Anthropic qui travaille directement dans un dossier de ton ordinateur. Contrairement à un chat, il peut lire et écrire des fichiers et lancer des vérifications. Tu lui parles en français, en phrases normales. |
+| **Le dossier du projet** | Une copie de Trame, un par projet. Tout y est : documents, maquettes, tests. |
+| **Un fichier `.md` (Markdown)** | Un fichier texte simple avec un peu de mise en forme (titres, tableaux). Il s'ouvre dans n'importe quel éditeur ; GitHub et la plupart des éditeurs l'affichent joliment. Tous les documents de cadrage sont en Markdown. |
+| **Une commande** | Un raccourci qui commence par `/`, à taper dans Claude Code : `/demarrer`, `/statut`… Elle déclenche une tâche préparée à l'avance. |
+| **Un skill** | Le mode d'emploi d'une phase, que Claude lit tout seul quand tu dis « on attaque la phase 2 ». Tu n'as rien à faire. |
+| **Un hook (garde-fou)** | Une vérification automatique qui se déclenche chaque fois que Claude modifie un fichier. Si la règle n'est pas respectée, la modification est refusée et Claude doit corriger. |
+| **Un script** | Un petit programme de vérification ou de calcul (dans `scripts/`). Claude les lance pour toi ; tu peux aussi les lancer toi-même. |
+| **Un relecteur** | Un « avis d'expert » simulé (architecte, sécurité, accessibilité, sponsor…) que Claude peut consulter pour challenger ton travail. Ses remarques sont des suggestions, jamais des décisions. |
+| **Une maquette HTML** | Un écran de maquette sous forme de page web. Elle s'ouvre par un double-clic dans ton navigateur, sans rien installer, et on peut cliquer d'écran en écran. |
 
-## Commandes
+**À retenir :** l'IA propose, tu décides. Toute décision est écrite dans un journal (`cadrage/decisions.md`) avec la date et qui l'a prise.
 
-| Commande | Rôle |
-|----------|------|
-| `/demarrer` | Lance le projet : nom, taille, équipe, sources dans `references/` |
-| `/statut` | Où en est-on : phase, définition de fini, questions bloquantes |
-| `/trace` | Contrôle de traçabilité (script `scripts/trace.py`) et lecture du rapport |
-| `/challenge [relecteurs]` | Relecture en parallèle par les sous-agents, synthèse triée par gravité |
-| `/export` | Synthèse lisible pour le sponsor dans `exports/` |
-| `/kit-ui [source]` | Applique la charte du projet sur Socle : description, fichiers de `references/charte/`, URL, lien Figma, ou `neutre` |
+---
 
-## Identifiants
+## 3. Installer et démarrer
 
-`BN` besoin · `PR` profil · `JR` parcours · `FN` fonctionnalité par étape de parcours · `UX` écran · `HY` hypothèse · `NFR` exigence non fonctionnelle · `WP` lot · `TA` tâche de test · `CO` constat de test · `RK` risque · `DEC` décision · `Q` question · `KPI` indicateur.
+### Ce qu'il te faut
 
-Règle unique : **un ID est défini dans la première colonne d'un tableau de son document de phase** (BN et KPI en phase 1, PR, JR actuels et NFR en phase 2, JR cibles, FN, UX, HY et WP en phase 3, TA, CO et RK en phase 4) ; toute autre mention est une référence. Les IDs d'une même ligne sont liés. C'est tout ce dont `trace.py` a besoin.
+- **Claude Code**, installé et connecté à ton compte (voir la documentation officielle : https://docs.claude.com).
+- **Python 3.9 ou plus récent**, pour les scripts de vérification (déjà présent sur la plupart des Mac et Linux).
+- **Git et un compte GitHub** : recommandés pour garder l'historique et partager, mais pas obligatoires pour essayer.
+- En option : le connecteur **Figma** (si tu veux partir de fichiers Figma) et **Spec Kit** (pour la phase de développement).
 
-## Design system : Socle + charte du projet
+### Démarrer un projet
 
-Le design system a deux couches. **Socle** fixe la forme et le fonctionnement des composants ; il est le même dans tous tes projets. **La charte du projet** leur donne l'apparence de la marque, en remplaçant quelques valeurs de Socle. Les maquettes et la prod utilisent le résultat des deux.
+1. **Copie Trame** pour ton projet : sur GitHub, « Use this template », ou simplement copie le dossier.
+2. **Ouvre un terminal dans ce dossier** et lance la préparation du design system :
+   ```bash
+   python3 scripts/build_tokens.py     # prépare les couleurs, polices, etc.
+   python3 scripts/build_manifest.py   # prépare l'inventaire des composants
+   ```
+3. **Lance Claude Code** dans le dossier (`claude`), puis tape :
+   ```
+   /demarrer
+   ```
+4. Claude te pose quelques questions (nom du projet, enjeu, équipe, sources) et te propose une **taille de projet** (S, M ou L) qui règle le niveau de détail. Tu arbitres.
 
-```
-design-system/socle/tokens.json  ─┐
-                                  ├─ scripts/build_tokens.py ─→ design-system/build/tokens.css ─┐
-design-system/projet/tokens.json ─┘   (fusion + contrôles)                                      ├─→ maquettes et prod
-design-system/socle/components.css + design-system/projet/components.css ───────────────────────┘
-```
+Dépose dès que possible tes sources dans `references/` : comptes rendus d'atelier, études, captures de l'existant, croquis. Claude s'en sert et les cite ; il n'invente rien qui n'y soit pas.
 
-### Ce qui est dans Socle, ce qui est dans la charte
+---
+
+## 4. Comment se passe le travail au quotidien
+
+Chaque phase suit le même cycle :
+
+1. **Questions.** Claude pose 3 à 5 questions et attend tes réponses. Il ne rédige pas avant.
+2. **Rédaction.** Il remplit le document de la phase. Ce qu'il ne sait pas va dans `cadrage/questions.md` avec la mention « À confirmer », au lieu d'être deviné.
+3. **Challenge (optionnel).** Tape `/challenge` : les relecteurs passent le document en revue et Claude te fait une synthèse triée par gravité. Tu choisis ce que tu retiens.
+4. **Contrôle.** Tape `/trace` : un script vérifie que tout est relié et te dit ce qui manque pour finir la phase (la « définition de fini », en bas de chaque document).
+5. **Validation.** Quand c'est bon, tu passes le document en `statut: validé` et une décision est ajoutée au journal. À partir de là, le document est protégé : Claude ne peut plus le modifier sans ton accord explicite.
+
+À tout moment, `/statut` te dit où tu en es : phase en cours, ce qui manque, les questions qui bloquent.
+
+**Ce que tu fais, ce que fait Claude**
+
+| Toi | Claude |
+|-----|--------|
+| Réponds aux questions, apportes les sources | Pose les questions, lit les sources |
+| Choisis entre les options proposées | Propose 2 ou 3 options argumentées |
+| Mènes les entretiens et les tests utilisateurs | Prépare les protocoles et les grilles, met tes notes au propre |
+| Valides chaque document et chaque décision | Rédige, maquette, lance les vérifications |
+| Arbitres les remarques des relecteurs | Les synthétise, sans les appliquer d'office |
+
+---
+
+## 5. Les 5 phases du projet
+
+| # | Phase | Question à laquelle elle répond | Document | Validé par |
+|---|-------|---------------------------------|----------|------------|
+| 1 | **Cadrer** | Quel problème résout-on, pour quels objectifs mesurables ? | `cadrage/1-cadrer.md` | Sponsor |
+| 2 | **Comprendre** | Qui sont les utilisateurs, comment font-ils aujourd'hui, quelles contraintes ? | `cadrage/2-comprendre.md` | Tech lead |
+| 3 | **Concevoir** | Quels parcours, quelles fonctionnalités à chaque étape, quels écrans ? | `cadrage/3-concevoir.md` | Sponsor + tech lead |
+| 4 | **Valider** | Les utilisateurs y arrivent-ils ? Quels risques, quel coût ? On y va ? | `cadrage/4-valider.md` | Sponsor |
+| 5 | **Livrer et mesurer** | Comment le transmettre aux développeurs, et vérifier que les objectifs sont atteints ? | `cadrage/5-livrer.md` | Sponsor |
+
+Trois documents servent tout au long du projet : `cadrage/projet.md` (taille, phase en cours, équipe), `cadrage/decisions.md` (le journal des décisions) et `cadrage/questions.md` (les questions ouvertes).
+
+### La phase 3 en détail
+
+C'est le cœur du travail de conception, dans cet ordre :
+
+1. **Parcours cibles** : comment l'utilisateur atteindra son objectif dans la future solution.
+2. **Fonctionnalités par étape** : pour chaque étape d'un parcours, ce que l'utilisateur doit pouvoir faire et les informations dont il a besoin à ce moment-là, avec les états à prévoir (vide, chargement, erreur, succès).
+3. **Écrans** : ils découlent des fonctionnalités. Un écran sans fonctionnalité n'a pas de raison d'exister.
+4. **Explorations** : 2 ou 3 variantes des écrans clés, comparées côte à côte (voir section 7).
+5. **Maquettes cliquables** de la version retenue, prêtes à être testées.
+6. **Hypothèses** à vérifier en test, et **lots** de développement.
+
+### La taille du projet
+
+Choisie au démarrage, elle règle le niveau de détail demandé :
+
+| | S (quelques semaines) | M | L (plusieurs mois, enjeux forts) |
+|---|---|---|---|
+| Recherche utilisateur | note courte | oui | oui |
+| Exigences non fonctionnelles | catégories clés | toutes | toutes |
+| Fonctionnalités par étape | parcours principaux | tous les parcours cibles | tous les parcours cibles |
+| Explorations en variantes | si tu le demandes | écrans clés | écrans clés |
+| Maquettes | écrans clés | tous les écrans | tous, avec leurs états |
+| Tests utilisateurs | optionnels (risque noté) | 1 vague | 2 vagues |
+| Relecteurs | 2 | 4 | tous |
+| Mesure après mise en ligne | 1 indicateur | ceux de la phase 1 | plus une revue à 3 mois |
+
+---
+
+## 6. Les identifiants : le fil qui relie tout
+
+Chaque élément important reçoit un identifiant court, par exemple `BN-03` pour le troisième besoin. Quand un écran répond à ce besoin, on écrit `BN-03` sur sa ligne. C'est tout : ce simple rappel permet à un script de vérifier qu'aucun écran n'est orphelin et qu'aucun besoin n'est oublié.
+
+| Préfixe | Élément | Phase | Préfixe | Élément | Phase |
+|---------|---------|-------|---------|---------|-------|
+| `BN` | Besoin | 1 | `HY` | Hypothèse à tester | 3 |
+| `KPI` | Indicateur de succès | 1 | `WP` | Lot de développement | 3 |
+| `PR` | Profil utilisateur | 2 | `TA` | Tâche de test | 4 |
+| `JR` | Parcours (actuel ou cible) | 2 et 3 | `CO` | Constat de test | 4 |
+| `NFR` | Exigence non fonctionnelle | 2 | `RK` | Risque | 4 |
+| `FN` | Fonctionnalité par étape de parcours | 3 | `DEC` | Décision | tout le projet |
+| `UX` | Écran | 3 | `Q` | Question ouverte | tout le projet |
+
+**Exemple de chaîne complète :** le besoin `BN-03` « réserver un créneau sans appeler » → le parcours `JR-02` → la fonctionnalité `FN-05` « voir les créneaux libres » → l'écran `UX-04` → la tâche de test `TA-02` → le constat `CO-01` « 2 participants sur 5 ne trouvent pas le filtre » → la décision `DEC-09` « déplacer le filtre ».
+
+**La seule règle :** un identifiant est créé dans la première colonne d'un tableau de son document ; partout ailleurs, on ne fait que le citer. Tu n'as pas à t'en occuper : Claude l'applique, et `/trace` le vérifie.
+
+---
+
+## 7. Les maquettes : explorer, puis converger
+
+### Pourquoi explorer d'abord
+
+Comparer plusieurs idées côte à côte donne de meilleurs écrans que d'en peaufiner une seule. Pour les écrans clés, Claude te propose donc 2 ou 3 idées **vraiment différentes** (pas des retouches) avant de dessiner la version à tester.
+
+1. Claude décrit chaque idée en une phrase ; tu en retiens 2 ou 3.
+2. Il les maquette dans `mockups/explorations/` et les affiche côte à côte sur une page de comparaison : ouvre `mockups/explorations/index.html` dans ton navigateur.
+3. Pendant l'exploration, il a le droit d'essayer un élément qui n'existe pas encore dans le kit, à condition de le **signaler** : il apparaît entouré de pointillés avec l'étiquette « Hors kit », et il est listé dans une note d'écarts.
+4. Tu choisis la variante (ou un mélange), et le choix est noté dans le journal des décisions.
+
+### La version à tester
+
+La variante retenue devient une **version de maquettes** (`mockups/v1/`), avec un sommaire (`index.html`) et un fichier par écran. Elle est **cliquable** : les boutons mènent vraiment à l'écran suivant, on peut donc dérouler un parcours entier, en double-cliquant simplement sur le sommaire.
+
+Ici, plus d'élément « hors kit » : chacun a dû passer par une décision (voir section 9, « Quand un composant manque »). Un script vérifie qu'il n'y a ni lien cassé, ni écran inaccessible, ni bouton qui ne mène nulle part.
+
+Une version testée n'est plus modifiée : si le test montre qu'il faut changer quelque chose, on crée `mockups/v2/`. Tu sais ainsi toujours sur quelle version porte chaque résultat.
+
+### La note d'écarts
+
+Après chaque série de maquettes, un script écrit `ECARTS.md` dans le dossier : pour chaque écran, les composants du kit utilisés et les éléments faits à la main. Claude complète avec ce qu'il a dû interpréter et les composants qui mériteraient d'exister. Tu y vois d'un coup d'œil ce que l'IA a dû improviser, au lieu de le découvrir plus tard.
+
+### Tes entrées
+
+Claude peut partir de ce que tu as : un croquis photographié (`references/ux/croquis/`), une capture (`references/ux/captures/`), un prototype existant, un lien Figma (avec le connecteur), ou simplement les parcours et fonctionnalités.
+
+---
+
+## 8. Les tests utilisateurs
+
+Une **vague de test** se déroule toujours de la même façon :
+
+1. **Le protocole.** Claude rédige les tâches à faire réaliser (`TA-01`…), chacune reliée à un parcours et aux écrans, avec un **seuil de réussite fixé à l'avance** (par exemple « 4 participants sur 5 réussissent sans aide »). C'est toi qui fixes les seuils.
+2. **Le gel.** Avant la première séance, le protocole est figé par une décision. On ne déplace pas les critères après avoir vu les résultats.
+3. **Les séances.** Une grille d'observation par participant, copiée depuis `tests/_grille.md` vers `tests/vague-1/P1.md`, `P2.md`… Les participants sont désignés par P1, P2 : jamais de nom ni de donnée réelle. Tu peux dicter ou coller tes notes, Claude remplit la grille avec les faits observés.
+4. **Les résultats.** Un script compte les réussites, les aides et les échecs pour chaque tâche et les compare au seuil. Personne ne compte à la main, l'IA non plus.
+5. **Les constats.** Chaque constat (`CO-01`…) cite ses preuves (quels participants) et reçoit une suite : une décision ou une question.
+6. **La décision.** La vague se termine par une décision : **accepté**, **itérer** (on crée une nouvelle version de maquettes et une nouvelle vague) ou **abandonner**.
+
+---
+
+## 9. Le design system : Socle + charte du projet
+
+### L'idée
+
+Les maquettes et le produit final utilisent les mêmes composants (boutons, champs, cartes…). Ces composants sont organisés en deux couches :
+
+- **Socle** fixe la forme et le fonctionnement des composants. C'est le même dans tous tes projets.
+- **La charte du projet** leur donne l'apparence de la marque, en remplaçant quelques valeurs de Socle.
+
+Une image : Socle, c'est le mobilier ; la charte, c'est la peinture et le tissu. On change l'ambiance sans refaire les meubles.
+
+### Ce qui va où
 
 | | **Socle** (`design-system/socle/`) | **Charte du projet** (`design-system/projet/`) |
 |---|---|---|
 | Rôle | La forme et le comportement des composants | L'identité visuelle de la marque |
-| Contenu | Composants et leur CSS (boutons, formulaires, cartes, navigation, tableaux, alertes…), catalogue des classes `ui-*` autorisées, vitrine, valeurs de base de tous les tokens, règles d'accessibilité (zone cliquable minimale de 44 px, focus visible, seuils de contraste) | Couleurs, polices, graisses, arrondis, ombres, et espacements si la charte les impose. Plus, si besoin, des composants propres au projet |
-| Fichiers | `tokens.json`, `components.css`, `catalogue.md`, `showcase.html` | `tokens.json` (uniquement les valeurs qui changent), `charte.md` (origine de chaque valeur), `components.css` et `catalogue.md` (composants projet, vides par défaut) |
-| Qui le modifie | Personne dans un projet : il évolue dans sa source et se met à jour d'un bloc | `/kit-ui` pour l'apparence ; une DEC pour un composant projet |
+| Contenu | Les composants et leur code (boutons, formulaires, cartes, navigation, tableaux, alertes…), la liste des composants autorisés, une vitrine, les valeurs de base, les règles d'accessibilité (zones cliquables d'au moins 44 px, focus visible, contrastes minimum) | Couleurs, polices, graisses, arrondis, ombres, et espacements si la charte les impose. Plus, si besoin, des composants propres au projet |
+| Qui le modifie | Personne dans un projet : il évolue à part et se met à jour d'un bloc | Claude, avec la commande `/kit-ui` ; un composant projet après une décision |
 | Si c'est vide | — | Les maquettes ont l'apparence neutre de Socle |
 
 Concrètement, pour changer la couleur principale du projet, la charte contient seulement :
@@ -102,71 +235,150 @@ Concrètement, pour changer la couleur principale du projet, la charte contient 
 { "color": { "primary": { "$value": "#0A7B5C" } } }
 ```
 
-Le bouton, sa taille, son focus et son état désactivé restent ceux de Socle ; seule sa couleur change, dans toutes les maquettes, existantes et à venir.
+Le bouton garde sa taille, son focus et son état désactivé ; seule sa couleur change, dans toutes les maquettes, existantes et à venir.
 
-### Appliquer la charte : `/kit-ui`
+Ces valeurs nommées (`color.primary`, `radius.md`…) s'appellent des **tokens**. Elles sont écrites dans un format standard (DTCG), lisible aussi par les outils de design comme Figma.
 
-| Tu fournis | Exemple |
+### Appliquer une charte : `/kit-ui`
+
+| Tu fournis | Ce que tu tapes |
 |---|---|
 | Une description | `/kit-ui tons verts, boutons très arrondis, police sans empattement` |
-| Une charte déposée | pages de charte, logo, captures ou feuille de style dans `references/charte/`, puis `/kit-ui` |
-| Un site | `/kit-ui reprendre l'apparence de https://…` |
-| Un fichier Figma | `/kit-ui <lien Figma>` (connecteur Figma) : Claude lit les variables et les fait correspondre aux noms de Socle |
-| Rien | `/kit-ui neutre` : retour à l'apparence de Socle |
+| Une charte | dépose les pages de charte, le logo ou des captures dans `references/charte/`, puis `/kit-ui` |
+| Un site existant | `/kit-ui reprendre l'apparence de https://…` |
+| Un fichier Figma | `/kit-ui <lien Figma>` (avec le connecteur Figma) |
+| Rien de particulier | `/kit-ui neutre` : retour à l'apparence de Socle |
 
-Claude écrit uniquement les valeurs qui changent, vérifie les contrastes, note dans `projet/charte.md` d'où vient chaque valeur et où il a dû s'écarter de la charte (une couleur trop claire pour être lisible, par exemple), puis propose une DEC. Ouvre `design-system/socle/showcase.html` pour voir tous les composants avec la charte.
+Claude n'écrit que les valeurs qui changent, vérifie les contrastes et note dans `projet/charte.md` d'où vient chaque valeur. Si une couleur de la charte est trop claire pour être lisible, il propose la plus proche qui passe et l'explique. Pour voir le résultat, ouvre `design-system/socle/showcase.html` : tous les composants, avec ta charte.
 
-### Les contrôles
+Pour un premier test centré sur le parcours, l'apparence neutre suffit souvent : les participants se concentrent sur ce qu'ils doivent faire.
 
-`scripts/build_tokens.py` (relancé automatiquement par un hook à chaque modification des tokens) refuse :
+### L'inventaire des composants
 
-- un token de la charte qui n'existe pas dans Socle : la charte change des valeurs, elle n'en invente pas ;
-- un token hors des groupes que Socle déclare surchargeables (`$extensions["trame.surchargeable"]`) : la taille minimale des zones cliquables, par exemple, reste celle de Socle ;
-- un contraste sous son seuil WCAG (4,5:1 pour le texte, 3:1 pour les composants), calculé une fois la charte appliquée.
-
-Un hook refuse aussi toute modification de `design-system/socle/` par Claude, et le hook des maquettes n'accepte que les classes des deux catalogues.
+Un script génère `design-system/build/manifest.json` : la liste exacte des composants disponibles, avec leur rôle, leurs règles et leurs variantes (`ui-btn--primary`, `ui-btn--danger`…). Claude la consulte avant chaque séance de maquettage, plutôt que de travailler de mémoire : il choisit dans une liste fermée au lieu d'inventer. Le même script vérifie que la liste des composants et leur code disent bien la même chose.
 
 ### Quand un composant manque
 
-1. La maquette en a besoin : Claude crée une Q-xx « composant manquant », sans l'inventer.
-2. Tu décides (DEC) :
-   - **composant projet** : propre à ce projet, il va dans `design-system/projet/` (catalogue + CSS, uniquement avec les variables de `build/tokens.css`) ;
-   - **évolution de Socle** : utile à tous tes projets, il s'ajoute dans la source de Socle, puis Socle est mis à jour dans le projet.
-3. Un composant projet qui finit par servir ailleurs est noté « à remonter dans Socle » dans `projet/catalogue.md`.
+1. La maquette en a besoin : en exploration, Claude peut l'esquisser en le signalant « Hors kit » ; sinon il crée une question.
+2. Tu décides :
+   - **composant projet** : propre à ce projet, il est ajouté dans `design-system/projet/` ;
+   - **évolution de Socle** : utile à tous tes projets, il est ajouté à Socle, puis Socle est mis à jour dans le projet.
 
-### Mettre Socle à jour dans un projet
+### Mettre Socle à jour, ou utiliser le tien
 
-Socle porte un numéro de version (`$extensions["trame.socle"]` dans `socle/tokens.json`, rappelé en tête de `build/tokens.css`). Pour passer à une nouvelle version : remplace le dossier `design-system/socle/` par celui de la nouvelle version (à la main : le hook bloque Claude sur ce dossier), puis lance `python3 scripts/build_tokens.py`. La charte du projet est conservée telle quelle ; si un token qu'elle surcharge a été renommé dans Socle, le build le signale.
+Socle porte un numéro de version (rappelé en tête de `design-system/build/tokens.css`). Pour passer à une nouvelle version, ou pour remplacer le Socle fourni par ton propre design system : remplace le contenu de `design-system/socle/` (à la main, Claude n'a pas le droit d'y toucher), puis relance les deux scripts de préparation. La charte du projet est conservée ; si une valeur qu'elle modifie n'existe plus dans Socle, le script le signale. Garde dans `socle/tokens.json` les blocs `$extensions` (version, groupes modifiables par la charte, contrôles de contraste).
 
-Pour utiliser ton propre Socle à la place de celui fourni avec Trame, c'est la même opération : copie ses `tokens.json`, `components.css`, `catalogue.md` et `showcase.html` dans `design-system/socle/`, en gardant les deux blocs `$extensions` (`trame.socle`, `trame.surchargeable`) et la liste des contrastes.
+### Les contrôles automatiques
 
-### En production
+- La charte ne peut que modifier des valeurs existantes de Socle, et seulement dans les groupes autorisés (couleurs, polices, arrondis…). La taille minimale des zones cliquables, par exemple, ne se change pas.
+- Chaque contraste texte/fond est vérifié une fois la charte appliquée (4,5:1 pour le texte, 3:1 pour les éléments d'interface, selon les règles d'accessibilité WCAG).
+- Une maquette ne peut utiliser que les composants de l'inventaire, sans couleur écrite en dur.
 
-En phase 5, la constitution Spec Kit impose `build/tokens.css`, les CSS et les classes des deux couches. Maquettes et produit partagent ainsi les mêmes composants, et Socle n'est pas modifié dans le code du produit.
+---
 
-## Maquettes et tests
+## 10. Le passage au développement
 
-**Du parcours à l'écran.** En phase 3, chaque étape d'un parcours cible reçoit ses fonctionnalités **FN** : ce que l'utilisateur doit pouvoir faire et les informations dont il a besoin. Les écrans **UX** regroupent ces FN ; `trace.py` vérifie que chaque FN est portée par un écran et que chaque parcours cible a ses FN.
+En phase 5, Trame prépare le travail des développeurs avec **Spec Kit**, un outil qui transforme une description fonctionnelle en plan de développement :
 
-**Maquettes versionnées et cliquables.** Une version = un dossier `mockups/v1/`, `v2/`… avec un `index.html` (sommaire des parcours) et un fichier par écran, créés à partir de `mockups/_gabarit/`. Les actions du parcours sont de vrais liens entre écrans : la maquette se teste par simple double-clic, sans serveur. `python3 scripts/verifier_liens.py` contrôle les liens cassés, les écrans inatteignables depuis le sommaire et les liens morts (aussi lancé par `trace.py`). Une version testée n'est plus modifiée.
+1. Une **constitution** (les règles du projet) est rédigée à partir des exigences non fonctionnelles et du design system : le produit doit utiliser les mêmes composants que les maquettes.
+2. Pour chaque lot (`WP`), un **brief** rassemble besoins, parcours, fonctionnalités, écrans, critères d'acceptation et questions ouvertes (`cadrage/briefs/`).
+3. Spec Kit enchaîne spécification, clarification, plan et tâches.
 
-**Une vague de test.**
+Les maquettes ne sont pas du code de production : ce sont des **décisions** que les développeurs reconstruisent proprement, avec les vrais composants. Comme maquettes et produit partagent le même design system, ils transcrivent au lieu de deviner.
 
-1. Tâches **TA** et seuils d'acceptation dans `4-valider.md`, puis DEC « Gel du protocole » : on ne déplace pas les seuils après coup.
-2. Une grille par participant : `tests/_grille.md` copiée dans `tests/vague-N/P1.md`… (aucun nom ni donnée réelle).
-3. `python3 scripts/resultats_tests.py --vague N` compte réussites, aides et échecs par tâche et compare au seuil.
-4. Constats **CO**, chacun avec une suite (DEC ou Q), puis DEC **accepté / itérer / abandonner**. « Itérer » crée `mockups/vN+1/` et une nouvelle vague.
+Si un besoin change après coup : on modifie d'abord le cadrage (avec une décision), puis la spécification, puis le plan.
 
-## Passage à Spec Kit (phase 5)
+Après la mise en ligne, la phase 5 suit les indicateurs (`KPI`) définis en phase 1.
 
-1. `specify init . --ai claude`
-2. `/speckit.constitution` : Claude la rédige à partir des NFR et de `design-system/` (bloc prêt dans `5-livrer.md`).
-3. Pour chaque lot : brief `cadrage/briefs/WP-xx.md` → `/speckit.specify` → `/speckit.clarify` (questions ouvertes et HY non confirmées) → `/speckit.plan` → `/speckit.tasks` → implémentation.
-4. Si un besoin change : d'abord `cadrage/` (nouvelle DEC), puis la spec, puis on régénère le plan et les tâches.
+---
 
-## Règles
+## 11. Les garde-fous : ce que l'IA ne peut pas faire
 
-- Claude n'invente rien : ce qui n'est pas sourcé va dans `questions.md`.
-- Les relecteurs proposent, le ou la responsable décide.
-- Maquettes générées par l'IA = `brouillon` jusqu'au test ou à ta validation.
-- Pas de données sensibles dans le repo.
+Ces règles sont appliquées par des vérifications automatiques, pas seulement demandées à l'IA :
+
+| Garde-fou | Ce qui se passe |
+|-----------|-----------------|
+| Document validé | Claude ne peut pas le modifier. Pour le rouvrir, il doit te le proposer et une décision « Réouverture » est ajoutée. |
+| Socle | Claude ne peut pas modifier `design-system/socle/`. |
+| Composants | Une maquette qui utilise un composant hors inventaire, ou une couleur écrite en dur, est refusée. |
+| Exploration | Un élément « hors kit » n'est accepté qu'en exploration, et seulement s'il est décrit. Il est interdit dans une version testée. |
+| Liens | Un bouton de maquette qui ne mène nulle part est refusé. |
+| Charte | Une valeur qui n'existe pas dans Socle, ou un contraste insuffisant, est refusé. |
+| Calculs | Les résultats de tests sont comptés par un script, jamais par l'IA. |
+| Traçabilité | `/trace` signale tout écran, fonctionnalité, constat ou décision qui n'est relié à rien. |
+
+Et des règles de conduite, que Claude suit :
+
+- Il n'invente rien : ce qui n'est pas sourcé devient une question « À confirmer ».
+- Les relecteurs proposent, tu décides.
+- Une maquette produite par l'IA reste un brouillon tant qu'elle n'est pas testée ou validée par toi.
+- Aucune donnée personnelle réelle dans le dossier du projet.
+
+---
+
+## 12. Référence : commandes, scripts, dossiers
+
+### Commandes (à taper dans Claude Code)
+
+| Commande | Rôle |
+|----------|------|
+| `/demarrer` | Lance le projet : nom, taille, équipe, sources |
+| `/statut` | Où en est-on : phase, ce qui manque, questions bloquantes |
+| `/trace` | Vérifie que tout est relié et ce qui manque pour finir la phase |
+| `/challenge [relecteurs]` | Relecture par les experts simulés, synthèse triée par gravité (ex. `/challenge archi securite`) |
+| `/export` | Synthèse lisible pour le sponsor, dans `exports/` |
+| `/kit-ui [source]` | Applique la charte du projet : description, `references/charte/`, site, lien Figma, ou `neutre` |
+
+Pour le reste, parle normalement : « on attaque la phase 3 », « propose-moi trois variantes de l'écran de réservation », « voici mes notes de la séance avec P2 ».
+
+### Scripts (Claude les lance ; tu peux aussi)
+
+| Script | Rôle |
+|--------|------|
+| `python3 scripts/trace.py` | Contrôle de traçabilité et de la définition de fini |
+| `python3 scripts/build_tokens.py` | Fusionne Socle et la charte, vérifie les contrastes |
+| `python3 scripts/build_manifest.py` | Génère l'inventaire des composants, vérifie qu'il concorde avec le code |
+| `python3 scripts/verifier_liens.py` | Vérifie qu'une version de maquettes est cliquable de bout en bout |
+| `python3 scripts/ecarts.py` | Écrit la note d'écarts d'une version (`--explorations` pour les variantes) |
+| `python3 scripts/resultats_tests.py --vague N` | Compte les résultats d'une vague de tests |
+
+### Dossiers
+
+```
+cadrage/            les documents des 5 phases, décisions, questions, briefs de développement
+references/         tes sources : ateliers, études, croquis, captures, charte graphique
+mockups/
+  explorations/     variantes des écrans clés et page de comparaison
+  v1/, v2/…         versions cliquables à tester (sommaire index.html + un fichier par écran)
+  _gabarit/         modèles de départ des maquettes
+tests/              grilles d'observation par vague (vague-1/P1.md…)
+design-system/
+  socle/            Socle : composants, liste des composants, vitrine, valeurs de base
+  projet/           charte du projet et composants propres au projet
+  build/            fichiers générés (tokens.css, manifest.json) : ne pas modifier
+exports/            synthèses pour le sponsor
+scripts/            vérifications et calculs
+.claude/            fonctionnement de l'assistant : phases, commandes, relecteurs, garde-fous
+```
+
+---
+
+## 13. Questions fréquentes
+
+**Faut-il savoir coder ?**
+Non. Tu travailles en français avec Claude ; les maquettes sont des pages web qu'il écrit et que tu ouvres d'un double-clic. Savoir lire un fichier Markdown suffit, et ça s'apprend en dix minutes.
+
+**L'IA va-t-elle inventer des choses ?**
+C'est le risque principal d'une IA, et Trame est construit pour le limiter : ce qui n'est pas sourcé devient une question, les maquettes ne peuvent utiliser que des composants existants, les calculs sont faits par des scripts, et rien n'est validé sans toi. Relis quand même : l'IA peut se tromper en toute bonne foi.
+
+**Et Figma ?**
+Il est optionnel. Avec le connecteur Figma, Claude peut lire un fichier (pour partir d'une maquette existante, ou reprendre les couleurs d'une charte). Les maquettes de référence restent en HTML, parce qu'elles sont cliquables, testables et construites avec les mêmes composants que le produit.
+
+**Combien de temps pour prendre en main ?**
+Un petit projet fictif sur une demi-journée suffit pour comprendre le cycle. Commence en taille S.
+
+**Mes données sont-elles en sécurité ?**
+Ne mets dans le dossier que ce que ton organisation autorise à partager avec un outil d'IA. Les participants aux tests sont toujours anonymisés (P1, P2…).
+
+**Puis-je adapter la méthode ?**
+Oui : les documents de phase (`cadrage/`), les modes d'emploi des phases (`.claude/skills/`) et les commandes (`.claude/commands/`) sont des fichiers texte que tu peux modifier.
