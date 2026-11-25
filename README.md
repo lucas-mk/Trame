@@ -19,8 +19,9 @@ Ce README s'adresse aussi à quelqu'un qui n'a encore jamais travaillé avec une
 9. [Le design system : Socle + charte du projet](#9-le-design-system--socle--charte-du-projet)
 10. [Le passage au développement](#10-le-passage-au-développement)
 11. [Les garde-fous : ce que l'IA ne peut pas faire](#11-les-garde-fous--ce-que-lia-ne-peut-pas-faire)
-12. [Référence : commandes, scripts, dossiers](#12-référence--commandes-scripts-dossiers)
-13. [Questions fréquentes](#13-questions-fréquentes)
+12. [Comment le système évolue au fil des projets](#12-comment-le-système-évolue-au-fil-des-projets)
+13. [Référence : commandes, scripts, dossiers](#13-référence--commandes-scripts-dossiers)
+14. [Questions fréquentes](#14-questions-fréquentes)
 
 ---
 
@@ -328,7 +329,54 @@ Et des règles de conduite, que Claude suit :
 
 ---
 
-## 12. Référence : commandes, scripts, dossiers
+## 12. Comment le système évolue au fil des projets
+
+Trois niveaux, qui n'avancent pas au même rythme :
+
+```
+        Socle (dépôt lucas-mk/Socle)        les composants         change rarement, avec soin
+           ▲ remontées       │ nouvelles versions
+           │                 ▼
+        Trame UX (ce dépôt)                 la méthode et les outils   change entre deux projets
+           ▲ retours         │ copie au démarrage, mises à jour
+           │                 ▼
+   Projet A    Projet B    Projet C …       charte, cadrage, maquettes, tests   change tous les jours
+```
+
+### Ce qui reste dans un projet
+
+Chaque projet part d'une copie de Trame UX et d'une version de Socle. Tout ce qui lui est propre y reste : sa charte, son cadrage, ses maquettes, ses tests, ses composants projet. Un projet n'impose jamais rien aux autres.
+
+### Ce qui remonte : le retour d'expérience
+
+En fin de projet, tape `/retour-experience`. Claude rassemble ce qui pourrait remonter (éléments faits à la main dans les maquettes, composants projet, décisions « évolution de Socle », documents rouverts, vagues de test « itérer », questions restées ouvertes), te pose quelques questions, et tu décides ligne par ligne :
+
+- **vers Socle** : un composant fait à la main dans un seul projet reste un composant projet ; **s'il revient dans un deuxième projet, il entre dans Socle**. Socle grossit ainsi avec ce qui sert vraiment ;
+- **vers Trame UX** : une question qui manquait dans une phase, une règle trop stricte ou trop lâche, un gabarit à améliorer.
+
+Claude rédige la demande prête à traiter dans le dépôt concerné ; il ne modifie ni Socle ni le kit depuis un projet.
+
+### Ce qui redescend : les versions
+
+Socle et Trame UX ont chacun un numéro de version (X.Y.Z) et un historique (`CHANGELOG.md`). Un projet ne reçoit rien automatiquement, et c'est voulu : il ne doit pas changer sous tes pieds en pleine vague de test. Tu mets à jour quand ça t'arrange, par exemple entre deux phases :
+
+- **Socle** : voir la section 9, « D'où vient Socle, et comment le mettre à jour ».
+- **Trame UX** : la version du projet est notée dans `cadrage/projet.md`. Pour passer à une nouvelle version :
+  ```bash
+  python3 scripts/mettre_a_jour_trame.py --version v1.1.0              # aperçu de ce qui change
+  python3 scripts/mettre_a_jour_trame.py --version v1.1.0 --appliquer  # mise à jour
+  ```
+  Le script remplace les outils (phases, commandes, garde-fous, scripts, gabarits) et ne touche jamais au contenu du projet : documents, décisions, maquettes, tests, charte. S'il manque une nouvelle section dans tes documents de phase, il la liste ; demande à Claude de la reporter.
+
+Un projet terminé peut très bien rester sur ses versions d'origine.
+
+### Publier une nouvelle version du kit
+
+Après une amélioration de Trame UX : mets à jour `VERSION` et `CHANGELOG.md` (ce qui change, et ce qu'un projet en cours doit faire), puis publie une version sur GitHub avec l'étiquette `vX.Y.Z` (« Releases », « Draft a new release », « Publish release »). Mêmes règles de numérotation que Socle : correctif (Z), ajout (Y), changement cassant (X).
+
+---
+
+## 13. Référence : commandes, scripts, dossiers
 
 ### Commandes (à taper dans Claude Code)
 
@@ -340,6 +388,7 @@ Et des règles de conduite, que Claude suit :
 | `/challenge [relecteurs]` | Relecture par les experts simulés, synthèse triée par gravité (ex. `/challenge archi securite`) |
 | `/export` | Synthèse lisible pour le sponsor, dans `exports/` |
 | `/kit-ui [source]` | Applique la charte du projet : description, `references/charte/`, site, lien Figma, ou `neutre` |
+| `/retour-experience` | En fin de projet : ce qui doit remonter vers Socle ou vers Trame UX |
 
 Pour le reste, parle normalement : « on attaque la phase 3 », « propose-moi trois variantes de l'écran de réservation », « voici mes notes de la séance avec P2 ».
 
@@ -353,6 +402,8 @@ Pour le reste, parle normalement : « on attaque la phase 3 », « propose-moi t
 | `python3 scripts/verifier_liens.py` | Vérifie qu'une version de maquettes est cliquable de bout en bout |
 | `python3 scripts/ecarts.py` | Écrit la note d'écarts d'une version (`--explorations` pour les variantes) |
 | `python3 scripts/resultats_tests.py --vague N` | Compte les résultats d'une vague de tests |
+| `python3 scripts/remontees.py` | Liste les candidats au retour d'expérience |
+| `python3 scripts/mettre_a_jour_trame.py --version vX.Y.Z` | Met à jour les outils du projet vers une version du kit (aperçu, puis `--appliquer`) |
 
 ### Dossiers
 
@@ -370,12 +421,13 @@ design-system/
   build/            fichiers générés (tokens.css, manifest.json) : ne pas modifier
 exports/            synthèses pour le sponsor
 scripts/            vérifications et calculs
+VERSION, CHANGELOG.md  version du kit et historique des changements
 .claude/            fonctionnement de l'assistant : phases, commandes, relecteurs, garde-fous
 ```
 
 ---
 
-## 13. Questions fréquentes
+## 14. Questions fréquentes
 
 **Faut-il savoir coder ?**
 Non. Tu travailles en français avec Claude ; les maquettes sont des pages web qu'il écrit et que tu ouvres d'un double-clic. Savoir lire un fichier Markdown suffit, et ça s'apprend en dix minutes.

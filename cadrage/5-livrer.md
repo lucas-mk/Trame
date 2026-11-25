@@ -28,8 +28,24 @@ Règles issues des NFR et du design system (texte pour `/speckit.constitution`).
 | KPI | Date | Valeur | Cible | Écart | Action |
 |-----|------|--------|-------|-------|--------|
 
+## Retour d'expérience
+En fin de projet (ou de mission). Point de départ : `python3 scripts/remontees.py`. Rien ne remonte sans décision.
+
+### Vers Socle
+Règle : un composant fait à la main dans un seul projet reste un composant projet ; s'il revient dans un deuxième projet, il entre dans Socle.
+
+| Élément | Source | Déjà vu dans un autre projet ? | Décision (entre dans Socle / reste projet / abandonné) | Suite (version de Socle) |
+|---------|--------|--------------------------------|--------------------------------------------------------|--------------------------|
+
+### Vers Trame UX
+Ce qui a ralenti, manqué ou servi : une question à ajouter dans une phase, une règle trop stricte ou trop lâche, un gabarit, un script.
+
+| Constat | Source (DEC, Q, phase) | Proposition | Décision | Suite (version de Trame UX) |
+|---------|------------------------|-------------|----------|-----------------------------|
+
 ## Définition de fini
 - [ ] Constitution générée avec la règle design system
 - [ ] Un brief par lot validé
 - [ ] Chaque KPI a un dispositif de mesure
 - [ ] Premier relevé fait et comparé à la cible
+- [ ] Retour d'expérience fait : chaque candidat a une décision (Socle, Trame UX ou rien)
