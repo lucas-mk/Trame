@@ -202,7 +202,7 @@ Dans Trame, le code fait foi : on teste la version HTML, construite avec les com
 | Mode | Quand le choisir | Ce qui se passe |
 |------|------------------|-----------------|
 | **Non** | Tu travailles seul ou avec une équipe à l'aise avec les maquettes HTML | Tout se fait dans Trame |
-| **En entrée** | Tu préfères esquisser à la main sur un canevas | Tu dessines tes idées dans Figma ; Claude lit tes frames et les transcrit avec les composants de Socle. Ensuite, l'écran évolue dans Trame |
+| **En entrée** | Tu préfères esquisser à la main sur un canevas | Tu dessines tes idées dans Figma ; Claude lit tes frames et les transcrit avec les composants de Socle. Ensuite, l'écran évolue dans Trame. Les explorations peuvent rester entièrement dans Figma : tu compares tes variantes sur le canevas, tu donnes tes liens et ton choix, et seule la variante retenue est transcrite |
 | **En miroir** | Ton client ou ton équipe vit dans Figma | Claude envoie les variantes et les versions de maquettes dans Figma, sur des pages de revue (« ne pas modifier »). Avec `/revue-figma commentaires`, il relève les commentaires et les transforme en questions ou en décisions à trancher |
 
 Les deux derniers se cumulent. Une règle dans tous les cas : un même écran n'est jamais modifié à deux endroits. Le mode « en miroir » demande le connecteur Figma ; le mode « en entrée » fonctionne aussi avec des exports PNG.

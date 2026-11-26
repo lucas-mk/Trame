@@ -4,6 +4,12 @@ Une section par version, la plus récente en haut. Pour chaque version : ce qui 
 
 Socle a son propre historique, dans le dépôt [lucas-mk/Socle](https://github.com/lucas-mk/Socle).
 
+## 1.2.1 — 2026-11-26
+
+- Mode Figma « en entrée » : les explorations peuvent rester dans Figma. Tu compares tes variantes sur le canevas, Claude note les liens et ton choix dans le tableau « Explorations », et seule la variante retenue est transcrite dans la version de maquettes.
+
+Dans un projet en cours : `python3 scripts/mettre_a_jour_trame.py --version v1.2.1 --appliquer`. Rien à reporter dans les documents.
+
 ## 1.2.0 — 2026-11-26
 
 - **Figma, au choix par projet** : ligne « Figma » dans `cadrage/projet.md` (non / en entrée / en miroir / les deux) et lien du fichier. La phase 3 s'adapte : en entrée, Claude transcrit tes frames avec les composants de Socle ; en miroir, il envoie explorations et versions de maquettes dans Figma pour la revue, puis relève les commentaires.

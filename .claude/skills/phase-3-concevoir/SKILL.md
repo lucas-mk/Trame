@@ -54,8 +54,10 @@ Lis la ligne « Figma » de `cadrage/projet.md` (non / en entrée / en miroir / 
 **Non** : rien de particulier, on travaille comme décrit plus haut.
 
 **En entrée** : mes frames Figma sont des esquisses à transcrire.
-1. Avant de proposer des variantes ou une version, demande-moi les frames à prendre (liens avec `node-id`).
-2. Avec le connecteur Figma, lis chaque frame (structure et capture). Transcris-la avec les composants de l'inventaire : ce qui n'existe pas devient `ui-gap` en exploration, une Q-xx dans une version.
+1. Demande-moi d'abord où je fais les explorations des écrans clés :
+   - **dans Figma** (cas le plus courant) : je dessine mes variantes moi-même et je les compare sur le canevas. Ne les transcris pas en HTML. Remplis le tableau « Explorations » avec les liens des frames dans la colonne « Variantes », ce qui les distingue et mon choix (DEC). Seule la variante retenue est transcrite, directement dans la version `mockups/vN/` ;
+   - **dans Trame** : tu transcris mes frames en variantes HTML dans `mockups/explorations/`, comme au point suivant.
+2. Avec le connecteur Figma, lis chaque frame à transcrire (structure et capture). Transcris-la avec les composants de l'inventaire : ce qui n'existe pas devient `ui-gap` en exploration, une Q-xx dans une version.
 3. Note le lien de la frame d'origine dans la colonne « Figma » du tableau des écrans.
 4. Une fois transcrit, l'écran évolue dans Trame, pas dans Figma : si je modifie la frame ensuite, je te le dis et tu retranscris.
 5. Sans connecteur : demande des exports PNG dans `references/ux/captures/`.
