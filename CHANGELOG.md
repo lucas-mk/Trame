@@ -4,6 +4,12 @@ Une section par version, la plus récente en haut. Pour chaque version : ce qui 
 
 Socle a son propre historique, dans le dépôt [lucas-mk/Socle](https://github.com/lucas-mk/Socle).
 
+## 1.3.0 — 2026-11-26
+
+- Embarque **Socle 1.2.0** : nouvelle apparence douce et arrondie (couleur prune, Plus Jakarta Sans, boutons en pilule, ombres douces), icônes (`ui-icon`), tailles de bouton (`ui-btn--sm`, `ui-btn--lg`), champ avec icône (`ui-input-group`), compteur (`ui-count`). Détail dans l'historique de Socle.
+
+Dans un projet en cours, deux mises à jour indépendantes : les outils (`python3 scripts/mettre_a_jour_trame.py --version v1.3.0 --appliquer`) et Socle (section 9 du README, avec `v1.2.0`). L'apparence des maquettes change si le projet n'a pas de charte.
+
 ## 1.2.1 — 2026-11-26
 
 - Mode Figma « en entrée » : les explorations peuvent rester dans Figma. Tu compares tes variantes sur le canevas, Claude note les liens et ton choix dans le tableau « Explorations », et seule la variante retenue est transcrite dans la version de maquettes.

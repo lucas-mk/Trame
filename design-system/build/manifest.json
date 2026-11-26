@@ -1,12 +1,12 @@
 {
   "$description": "Inventaire généré par scripts/build_manifest.py depuis les catalogues et le CSS de design-system/socle/ et design-system/projet/. Ne pas modifier à la main.",
-  "socle_version": "1.1.0",
+  "socle_version": "1.2.0",
   "composants": {
     "ui-alert": {
       "couche": "socle",
       "famille": "Retours",
       "role": "Message d'information",
-      "regles": "`role=\"status\"` ou `role=\"alert\"` si urgent",
+      "regles": "`role=\"status\"` ou `role=\"alert\"` si urgent. Commence par une `ui-icon`, puis le texte ; un titre court en `<strong>` si besoin",
       "modificateurs": [
         "ui-alert--success",
         "ui-alert--warning",
@@ -92,7 +92,9 @@
       "modificateurs": [
         "ui-btn--primary",
         "ui-btn--ghost",
-        "ui-btn--danger"
+        "ui-btn--danger",
+        "ui-btn--sm",
+        "ui-btn--lg"
       ]
     },
     "ui-btn--danger": {
@@ -109,11 +111,25 @@
       "regles": "",
       "modifie": "ui-btn"
     },
+    "ui-btn--lg": {
+      "couche": "socle",
+      "famille": "Boutons",
+      "role": "Bouton mis en avant",
+      "regles": "Action principale d'une page d'accueil ou d'une fin de parcours",
+      "modifie": "ui-btn"
+    },
     "ui-btn--primary": {
       "couche": "socle",
       "famille": "Boutons",
       "role": "Action principale",
       "regles": "Une seule par écran ou par zone",
+      "modifie": "ui-btn"
+    },
+    "ui-btn--sm": {
+      "couche": "socle",
+      "famille": "Boutons",
+      "role": "Bouton compact",
+      "regles": "Dans une barre d'outils, une ligne de tableau, un état vide. Hauteur 36 px : garder 44 px de zone cliquable autour",
       "modifie": "ui-btn"
     },
     "ui-card": {
@@ -128,17 +144,23 @@
       "role": "Case à cocher + libellé",
       "regles": "Sur `<label>` englobant"
     },
+    "ui-count": {
+      "couche": "socle",
+      "famille": "Contenus",
+      "role": "Petit compteur (dans un onglet, un titre)",
+      "regles": "Le nombre seul : « 3 », pas « 3 demandes »"
+    },
     "ui-empty": {
       "couche": "socle",
       "famille": "Retours",
       "role": "État vide",
-      "regles": "Explique pourquoi c'est vide et propose une action"
+      "regles": "Explique pourquoi c'est vide et propose une action. Peut commencer par une `ui-icon`"
     },
     "ui-error": {
       "couche": "socle",
       "famille": "Formulaires",
       "role": "Message d'erreur",
-      "regles": "Dit quoi faire, pas seulement ce qui ne va pas"
+      "regles": "Dit quoi faire, pas seulement ce qui ne va pas. Peut commencer par une `ui-icon`"
     },
     "ui-field": {
       "couche": "socle",
@@ -170,11 +192,23 @@
       "role": "Aide sous le champ",
       "regles": ""
     },
+    "ui-icon": {
+      "couche": "socle",
+      "famille": "Icônes",
+      "role": "Conteneur d'une icône SVG, à la couleur du texte",
+      "regles": "Contient un `<svg>` à trait (jeu conseillé : [Lucide](https://lucide.dev), libre). Décorative : `aria-hidden=\"true\"` sur le `<svg>`. Seule dans un bouton : `aria-label` sur le bouton. Jamais d'emoji"
+    },
     "ui-input": {
       "couche": "socle",
       "famille": "Formulaires",
       "role": "Champ texte",
       "regles": "Erreur : `aria-invalid=\"true\"` + `aria-describedby` vers `ui-error`"
+    },
+    "ui-input-group": {
+      "couche": "socle",
+      "famille": "Formulaires",
+      "role": "Champ avec une icône à gauche (recherche, e-mail, personne)",
+      "regles": "Une `ui-icon` puis un `ui-input` ; l'icône est décorative, le libellé reste obligatoire"
     },
     "ui-label": {
       "couche": "socle",
@@ -351,6 +385,7 @@
   },
   "tokens": {
     "color.bg": "--color-bg",
+    "color.page": "--color-page",
     "color.surface": "--color-surface",
     "color.border": "--color-border",
     "color.border-strong": "--color-border-strong",
@@ -380,6 +415,7 @@
     "font.weight.regular": "--font-weight-regular",
     "font.weight.medium": "--font-weight-medium",
     "font.weight.bold": "--font-weight-bold",
+    "font.weight.extrabold": "--font-weight-extrabold",
     "font.line-height.tight": "--font-line-height-tight",
     "font.line-height.base": "--font-line-height-base",
     "space.1": "--space-1",

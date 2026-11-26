@@ -13,8 +13,8 @@
     <strong>Socle</strong>
     <nav class="ui-nav" aria-label="Sections">
       <a href="#boutons" aria-current="page">Boutons</a>
-      <a href="#formulaires">Formulaires</a>
-      <a href="#retours">Retours</a>
+      <a href="#formulaires"><span class="ui-icon"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" height="100%" width="100%" xmlns="http://www.w3.org/2000/svg"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg></span>Formulaires</a>
+      <a href="#retours"><span class="ui-icon"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" height="100%" width="100%" xmlns="http://www.w3.org/2000/svg"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg></span>Retours</a>
       <a href="#donnees">Données</a>
     </nav>
   </header>
@@ -32,19 +32,25 @@
         <button class="ui-btn ui-btn--danger" type="button">Supprimer</button>
         <button class="ui-btn" type="button" disabled>Désactivé</button>
       </div>
+      <div class="ui-row">
+        <button class="ui-btn ui-btn--primary ui-btn--lg" type="button">Envoyer la demande<span class="ui-icon"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" height="100%" width="100%" xmlns="http://www.w3.org/2000/svg"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"></path><path d="m21.854 2.147-10.94 10.939"></path></svg></span></button>
+        <button class="ui-btn" type="button"><span class="ui-icon"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" height="100%" width="100%" xmlns="http://www.w3.org/2000/svg"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"></path><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"></path><path d="M7 3v4a1 1 0 0 0 1 1h7"></path></svg></span>Enregistrer</button>
+        <button class="ui-btn ui-btn--sm" type="button"><span class="ui-icon"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" height="100%" width="100%" xmlns="http://www.w3.org/2000/svg"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" x2="12" y1="15" y2="3"></line></svg></span>Télécharger</button>
+        <button class="ui-btn ui-btn--danger ui-btn--sm" type="button"><span class="ui-icon"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" height="100%" width="100%" xmlns="http://www.w3.org/2000/svg"><path d="M3 6h18"></path><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path><line x1="10" x2="10" y1="11" y2="17"></line><line x1="14" x2="14" y1="11" y2="17"></line></svg></span>Supprimer</button>
+      </div>
     </section>
 
     <section id="formulaires" class="ui-card ui-stack">
       <h2>Formulaires</h2>
       <div class="ui-field">
         <label class="ui-label" for="nom">Nom</label>
-        <input class="ui-input" id="nom" aria-describedby="nom-aide">
+        <div class="ui-input-group"><span class="ui-icon"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" height="100%" width="100%" xmlns="http://www.w3.org/2000/svg"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></span><input class="ui-input" id="nom" aria-describedby="nom-aide" value="Camille Martin"></div>
         <span class="ui-help" id="nom-aide">Tel qu'il apparaît sur vos documents.</span>
       </div>
       <div class="ui-field">
         <label class="ui-label" for="mail">E-mail</label>
-        <input class="ui-input" id="mail" aria-invalid="true" aria-describedby="mail-err" value="jean@">
-        <span class="ui-error" id="mail-err">Ajoutez le domaine, par exemple jean@exemple.fr.</span>
+        <div class="ui-input-group"><span class="ui-icon"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" height="100%" width="100%" xmlns="http://www.w3.org/2000/svg"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg></span><input class="ui-input" id="mail" aria-invalid="true" aria-describedby="mail-err" value="camille@"></div>
+        <span class="ui-error" id="mail-err"><span class="ui-icon"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" height="100%" width="100%" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"></circle><line x1="12" x2="12" y1="8" y2="12"></line><line x1="12" x2="12.01" y1="16" y2="16"></line></svg></span>Ajoutez le domaine, par exemple camille@exemple.fr.</span>
       </div>
       <div class="ui-field">
         <label class="ui-label" for="type">Type</label>
@@ -83,11 +89,12 @@
         <span class="ui-badge ui-badge--warning">En attente</span>
         <span class="ui-badge ui-badge--danger">Refusé</span>
       </div>
-      <div class="ui-alert" role="status">Information : vos modifications sont enregistrées automatiquement.</div>
-      <div class="ui-alert ui-alert--success" role="status">Demande envoyée.</div>
-      <div class="ui-alert ui-alert--warning" role="status">Votre session expire dans 5 minutes.</div>
-      <div class="ui-alert ui-alert--danger" role="alert">Envoi impossible : vérifiez votre connexion puis réessayez.</div>
+      <div class="ui-alert" role="status"><span class="ui-icon"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" height="100%" width="100%" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg></span><div><strong>Brouillon enregistré</strong>Vos modifications sont enregistrées automatiquement.</div></div>
+      <div class="ui-alert ui-alert--success" role="status"><span class="ui-icon"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" height="100%" width="100%" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg></span><div><strong>Demande envoyée</strong>Réponse sous 5 jours ouvrés.</div></div>
+      <div class="ui-alert ui-alert--warning" role="status"><span class="ui-icon"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" height="100%" width="100%" xmlns="http://www.w3.org/2000/svg"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg></span><div>Votre session expire dans 5 minutes.</div></div>
+      <div class="ui-alert ui-alert--danger" role="alert"><span class="ui-icon"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" height="100%" width="100%" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"></circle><line x1="12" x2="12" y1="8" y2="12"></line><line x1="12" x2="12.01" y1="16" y2="16"></line></svg></span><div><strong>Envoi impossible</strong>Vérifiez votre connexion, puis réessayez.</div></div>
       <div class="ui-empty">
+        <span class="ui-icon"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" height="100%" width="100%" xmlns="http://www.w3.org/2000/svg"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"></polyline><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path></svg></span>
         <p>Aucune demande pour l'instant.</p>
         <button class="ui-btn ui-btn--primary" type="button">Créer une demande</button>
       </div>
@@ -111,13 +118,14 @@
         <li class="ui-step">Envoi</li>
       </ol>
       <div class="ui-tabs" role="tablist">
-        <button class="ui-tab" role="tab" aria-selected="true">En cours</button>
-        <button class="ui-tab" role="tab" aria-selected="false">Terminées</button>
+        <button class="ui-tab" role="tab" aria-selected="true">En cours <span class="ui-count">3</span></button>
+        <button class="ui-tab" role="tab" aria-selected="false">Terminées <span class="ui-count">12</span></button>
       </div>
       <div class="ui-toolbar">
-        <input class="ui-input" aria-label="Rechercher" placeholder="Rechercher">
+        <div class="ui-input-group" style="max-width: 18rem"><span class="ui-icon"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" height="100%" width="100%" xmlns="http://www.w3.org/2000/svg"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg></span><input class="ui-input" aria-label="Rechercher" placeholder="Rechercher"></div>
+        <button class="ui-btn" type="button"><span class="ui-icon"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" height="100%" width="100%" xmlns="http://www.w3.org/2000/svg"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg></span>Filtrer</button>
         <span class="ui-spacer"></span>
-        <button class="ui-btn ui-btn--primary" type="button">Nouvelle demande</button>
+        <button class="ui-btn ui-btn--primary" type="button"><span class="ui-icon"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" height="100%" width="100%" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></span>Nouvelle demande</button>
       </div>
       <table class="ui-table">
         <thead><tr><th scope="col">Demande</th><th scope="col">Date</th><th scope="col">Statut</th></tr></thead>

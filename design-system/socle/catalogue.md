@@ -4,6 +4,11 @@ Composants communs à tous les projets. Seules les classes listées ici et dans 
 
 Ce fichier fait partie de Socle : il ne se modifie pas dans un projet. Un composant propre au projet va dans `design-system/projet/` ; une évolution utile à tous se fait dans la source de Socle, puis Socle est mis à jour dans les projets (voir `design-system/README.md`).
 
+## Icônes
+| Classe | Rôle | Règles |
+|--------|------|--------|
+| `ui-icon` | Conteneur d'une icône SVG, à la couleur du texte | Contient un `<svg>` à trait (jeu conseillé : [Lucide](https://lucide.dev), libre). Décorative : `aria-hidden="true"` sur le `<svg>`. Seule dans un bouton : `aria-label` sur le bouton. Jamais d'emoji |
+
 ## Mise en page
 | Classe | Rôle | Règles |
 |--------|------|--------|
@@ -27,6 +32,7 @@ Ce fichier fait partie de Socle : il ne se modifie pas dans un projet. Un compos
 | `ui-list` | Liste encadrée | Sur `<ul>` |
 | `ui-list-item` | Élément de liste | Sur `<li>` |
 | `ui-avatar` | Initiales d'une personne | Ajouter le nom en texte à côté ou en `ui-sr-only` |
+| `ui-count` | Petit compteur (dans un onglet, un titre) | Le nombre seul : « 3 », pas « 3 demandes » |
 
 ## Boutons
 | Classe | Rôle | Règles |
@@ -35,6 +41,8 @@ Ce fichier fait partie de Socle : il ne se modifie pas dans un projet. Un compos
 | `ui-btn--primary` | Action principale | Une seule par écran ou par zone |
 | `ui-btn--ghost` | Action discrète | |
 | `ui-btn--danger` | Action destructrice | Toujours avec confirmation |
+| `ui-btn--sm` | Bouton compact | Dans une barre d'outils, une ligne de tableau, un état vide. Hauteur 36 px : garder 44 px de zone cliquable autour |
+| `ui-btn--lg` | Bouton mis en avant | Action principale d'une page d'accueil ou d'une fin de parcours |
 
 ## Formulaires
 | Classe | Rôle | Règles |
@@ -42,10 +50,11 @@ Ce fichier fait partie de Socle : il ne se modifie pas dans un projet. Un compos
 | `ui-field` | Groupe libellé + champ + aide/erreur | |
 | `ui-label` | Libellé | `for` relié à l'`id` du champ |
 | `ui-input` | Champ texte | Erreur : `aria-invalid="true"` + `aria-describedby` vers `ui-error` |
+| `ui-input-group` | Champ avec une icône à gauche (recherche, e-mail, personne) | Une `ui-icon` puis un `ui-input` ; l'icône est décorative, le libellé reste obligatoire |
 | `ui-select` | Liste déroulante | |
 | `ui-textarea` | Texte long | |
 | `ui-help` | Aide sous le champ | |
-| `ui-error` | Message d'erreur | Dit quoi faire, pas seulement ce qui ne va pas |
+| `ui-error` | Message d'erreur | Dit quoi faire, pas seulement ce qui ne va pas. Peut commencer par une `ui-icon` |
 | `ui-checkbox` | Case à cocher + libellé | Sur `<label>` englobant |
 | `ui-radio` | Bouton radio + libellé : un choix parmi quelques options | Sur `<label>` englobant ; les radios d'un même choix partagent `name` et sont dans un `ui-fieldset`. Au-delà de 5 options environ, préférer `ui-select` |
 | `ui-fieldset` | Groupe de cases ou de radios qui répondent à une même question | Sur `<fieldset>`, toujours avec un `ui-legend` |
@@ -59,11 +68,11 @@ Ce fichier fait partie de Socle : il ne se modifie pas dans un projet. Un compos
 | `ui-badge--success` | Statut positif | Le texte porte le sens, pas seulement la couleur |
 | `ui-badge--warning` | Statut d'attention | |
 | `ui-badge--danger` | Statut critique | |
-| `ui-alert` | Message d'information | `role="status"` ou `role="alert"` si urgent |
+| `ui-alert` | Message d'information | `role="status"` ou `role="alert"` si urgent. Commence par une `ui-icon`, puis le texte ; un titre court en `<strong>` si besoin |
 | `ui-alert--success` | Confirmation | |
 | `ui-alert--warning` | Avertissement | |
 | `ui-alert--danger` | Erreur bloquante | |
-| `ui-empty` | État vide | Explique pourquoi c'est vide et propose une action |
+| `ui-empty` | État vide | Explique pourquoi c'est vide et propose une action. Peut commencer par une `ui-icon` |
 | `ui-skeleton` | Chargement | |
 
 ## Données et navigation secondaire
