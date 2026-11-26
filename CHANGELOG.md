@@ -4,6 +4,15 @@ Une section par version, la plus récente en haut. Pour chaque version : ce qui 
 
 Socle a son propre historique, dans le dépôt [lucas-mk/Socle](https://github.com/lucas-mk/Socle).
 
+## 1.2.0 — 2026-11-26
+
+- **Figma, au choix par projet** : ligne « Figma » dans `cadrage/projet.md` (non / en entrée / en miroir / les deux) et lien du fichier. La phase 3 s'adapte : en entrée, Claude transcrit tes frames avec les composants de Socle ; en miroir, il envoie explorations et versions de maquettes dans Figma pour la revue, puis relève les commentaires.
+- Nouvelle commande `/revue-figma` (envoyer explorations, envoyer une version, relever les commentaires).
+- `/demarrer` demande le mode Figma ; `trace.py` signale un mode non choisi ou un lien manquant.
+- Colonne « Figma » dans le tableau des écrans et « Revue Figma » dans celui des explorations.
+
+Dans un projet en cours : `python3 scripts/mettre_a_jour_trame.py --version v1.2.0 --appliquer`, puis demande à Claude d'ajouter dans tes documents les deux lignes « Figma » et « Fichier Figma du projet » de `projet.md` et les nouvelles colonnes de `3-concevoir.md` (le script ne compare que les titres de section).
+
 ## 1.1.0 — 2026-11-25
 
 - Embarque **Socle 1.1.0** : boutons radio et groupes de choix (`ui-radio`, `ui-fieldset`, `ui-legend`), interrupteur (`ui-switch`), fil d'Ariane (`ui-breadcrumb`), indicateur d'étapes (`ui-steps`, `ui-step`, `ui-step--done`). Détail dans l'historique de Socle.

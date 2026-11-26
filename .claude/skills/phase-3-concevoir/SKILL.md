@@ -20,7 +20,7 @@ Document : `cadrage/3-concevoir.md`. Validation : sponsor + tech lead.
 - Croquis : `references/ux/croquis/UX-xx-nom.png`
 - Capture ou export : `references/ux/captures/UX-xx-nom.png`
 - Prototype HTML : `references/ux/prototypes/UX-xx-nom/index.html`
-- **Figma** : si le connecteur Figma est disponible, lis le frame (contexte de design, capture). Sinon, demande une capture.
+- **Figma** : voir « Figma selon le projet » ci-dessous.
 - Aucune entrée : conçois à partir du parcours (type « IA »).
 
 ## Avant toute maquette : consulter l'inventaire
@@ -47,6 +47,25 @@ Les maquettes vivent dans `mockups/vN/`, N étant la version indiquée dans `3-c
 7. Taille L : ajoute les états d'erreur et vides dans la même page (sections séparées).
 8. Lance `python3 scripts/verifier_liens.py` : liens cassés, écrans orphelins et liens morts doivent être à zéro avant un test.
 9. Lance `python3 scripts/ecarts.py` et complète « Doutes et propositions » dans `mockups/vN/ECARTS.md` : ce que tu as dû interpréter, ce que le kit ne permet pas bien, les composants qui mériteraient d'exister. Aucun `ui-gap` n'est permis dans une version testée.
+
+## Figma selon le projet
+Lis la ligne « Figma » de `cadrage/projet.md` (non / en entrée / en miroir / les deux) et le « Fichier Figma du projet ». Si elle est vide, demande-moi au début de la phase. Dans tous les cas, ce qui fait foi reste `mockups/vN/` : on teste la version HTML, et un même écran n'est jamais modifié à deux endroits.
+
+**Non** : rien de particulier, on travaille comme décrit plus haut.
+
+**En entrée** : mes frames Figma sont des esquisses à transcrire.
+1. Avant de proposer des variantes ou une version, demande-moi les frames à prendre (liens avec `node-id`).
+2. Avec le connecteur Figma, lis chaque frame (structure et capture). Transcris-la avec les composants de l'inventaire : ce qui n'existe pas devient `ui-gap` en exploration, une Q-xx dans une version.
+3. Note le lien de la frame d'origine dans la colonne « Figma » du tableau des écrans.
+4. Une fois transcrit, l'écran évolue dans Trame, pas dans Figma : si je modifie la frame ensuite, je te le dis et tu retranscris.
+5. Sans connecteur : demande des exports PNG dans `references/ux/captures/`.
+
+**En miroir** : Figma sert à la revue, avec des personnes qui n'ouvrent pas de fichiers HTML.
+1. Après une série d'explorations, propose d'envoyer les variantes dans le fichier Figma du projet, sur une page « Explorations — <date> », côte à côte par écran. Note le lien dans le tableau « Explorations ».
+2. Quand une version `mockups/vN/` est prête à être montrée, propose de l'envoyer sur une page « vN — revue », un frame par écran dans l'ordre des parcours. Note les liens dans la colonne « Figma » du tableau des écrans.
+3. Chaque page envoyée porte la mention « Revue — ne pas modifier, la référence est dans Trame ». Une correction se fait dans Trame, puis on renvoie une nouvelle page ; on ne retouche pas l'ancienne.
+4. Sur `/revue-figma commentaires`, relève les commentaires des pages de revue et classe-les : question ouverte (Q-xx), décision à proposer (je tranche, puis DEC), ou rien à faire. Cite l'auteur par sa fonction, jamais par son nom.
+5. Sans connecteur Figma, ce mode ne fonctionne pas : dis-le au début de la phase et propose « non » ou « en entrée » avec des captures.
 
 ## Apparence du projet
 Les maquettes utilisent Socle habillé par la charte du projet. Pour appliquer ou changer la charte (description, fichiers de `references/charte/`, URL, Figma), utilise la commande `/kit-ui` : elle ne touche qu'à `design-system/projet/tokens.json`. Avant la première maquette, demande-moi si l'on garde l'apparence neutre de Socle ou si l'on applique une charte ; pour une première vague de test centrée sur le parcours, le neutre suffit.

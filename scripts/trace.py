@@ -88,6 +88,16 @@ def cases(chemin: Path):
     return len(re.findall(r"- \[x\]", bloc, re.I)), len(re.findall(r"- \[[ xX]\]", bloc))
 
 
+def champ_projet(nom):
+    """Valeur d'une ligne du tableau de cadrage/projet.md (première colonne = nom), ou chaîne vide."""
+    p = CADRAGE / "projet.md"
+    if p.exists():
+        for l in lire_tableaux(p):
+            if l.cellules and l.cellules[0].lower() == nom.lower() and len(l.cellules) > 1:
+                return l.cellules[1].strip()
+    return ""
+
+
 def taille_projet():
     p = CADRAGE / "projet.md"
     if p.exists():
@@ -216,6 +226,14 @@ def main():
                 souple.append(f"{j} (parcours cible) n'a aucune fonctionnalité FN par étape.")
         if cibles and not de_type("FN"):
             souple.append("Aucune fonctionnalité FN définie (3-concevoir.md) : les écrans doivent en découler.")
+
+        # Figma : mode choisi dans projet.md
+        mode_figma = champ_projet("Figma").lower()
+        if not mode_figma or "/" in mode_figma:
+            alertes.append("projet.md : ligne « Figma » à choisir (non, en entrée, en miroir, ou les deux).")
+        fichier_figma = champ_projet("Fichier Figma du projet")
+        if "/" not in mode_figma and ("miroir" in mode_figma or "entrée" in mode_figma) and "figma.com" not in fichier_figma:
+            alertes.append("projet.md : mode Figma choisi mais « Fichier Figma du projet » sans lien figma.com.")
 
         # Inventaire des composants : catalogues et CSS concordent
         _manifest, e_m = build_manifest.construire()

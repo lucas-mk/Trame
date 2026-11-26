@@ -13,6 +13,8 @@ statut: brouillon
 | Langue de rédaction | français |
 | Échéance connue | |
 | Version de Trame | _remplie par /demarrer depuis `VERSION`_ |
+| Figma | non / en entrée / en miroir / en entrée et en miroir |
+| Fichier Figma du projet | _lien, si Figma est utilisé_ |
 
 ## Équipe
 

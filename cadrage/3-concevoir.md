@@ -18,16 +18,16 @@ Pour chaque étape d'un parcours cible : ce que l'utilisateur doit pouvoir faire
 ## Explorations
 Pour les écrans clés, 2 ou 3 variantes réellement différentes (pas des retouches), dans `mockups/explorations/`, comparées côte à côte sur `mockups/explorations/index.html`. Le choix est une décision.
 
-| Variantes (fichiers) | Écran | Ce qui les distingue | Choix et raison (DEC) |
-|----------------------|-------|----------------------|-----------------------|
+| Variantes (fichiers) | Écran | Ce qui les distingue | Revue Figma (lien, si miroir) | Choix et raison (DEC) |
+|----------------------|-------|----------------------|-------------------------------|-----------------------|
 
 ## Écrans (UX)
 Déduits des FN : un écran regroupe les FN d'une ou plusieurs étapes. Source : croquis / capture / Figma / prototype / IA. Statut : brouillon → testé (phase 4) → validé.
 
 Version de maquettes en cours : **v1** (`mockups/v1/`, point d'entrée `mockups/v1/index.html`). Une nouvelle version est créée après une décision « itérer » en phase 4.
 
-| ID | Écran | Parcours | FN portées | Source | Maquette | Composants | Statut |
-|----|-------|----------|------------|--------|----------|------------|--------|
+| ID | Écran | Parcours | FN portées | Source | Maquette | Figma (frame d'origine ou de revue) | Composants | Statut |
+|----|-------|----------|------------|--------|----------|-------------------------------------|------------|--------|
 
 ## Hypothèses d'usage (HY)
 Tout usage incertain. Testées en phase 4.

@@ -195,6 +195,18 @@ Après chaque série de maquettes, un script écrit `ECARTS.md` dans le dossier 
 
 Claude peut partir de ce que tu as : un croquis photographié (`references/ux/croquis/`), une capture (`references/ux/captures/`), un prototype existant, un lien Figma (avec le connecteur), ou simplement les parcours et fonctionnalités.
 
+### Et Figma ?
+
+Dans Trame, le code fait foi : on teste la version HTML, construite avec les composants de Socle. Figma garde sa place, mais comme espace pour réfléchir et pour échanger, pas comme référence. Au démarrage, tu choisis pour le projet (ligne « Figma » de `cadrage/projet.md`) :
+
+| Mode | Quand le choisir | Ce qui se passe |
+|------|------------------|-----------------|
+| **Non** | Tu travailles seul ou avec une équipe à l'aise avec les maquettes HTML | Tout se fait dans Trame |
+| **En entrée** | Tu préfères esquisser à la main sur un canevas | Tu dessines tes idées dans Figma ; Claude lit tes frames et les transcrit avec les composants de Socle. Ensuite, l'écran évolue dans Trame |
+| **En miroir** | Ton client ou ton équipe vit dans Figma | Claude envoie les variantes et les versions de maquettes dans Figma, sur des pages de revue (« ne pas modifier »). Avec `/revue-figma commentaires`, il relève les commentaires et les transforme en questions ou en décisions à trancher |
+
+Les deux derniers se cumulent. Une règle dans tous les cas : un même écran n'est jamais modifié à deux endroits. Le mode « en miroir » demande le connecteur Figma ; le mode « en entrée » fonctionne aussi avec des exports PNG.
+
 ---
 
 ## 8. Les tests utilisateurs
@@ -389,6 +401,7 @@ Après une amélioration de Trame : mets à jour `VERSION` et `CHANGELOG.md` (ce
 | `/export` | Synthèse lisible pour le sponsor, dans `exports/` |
 | `/kit-ui [source]` | Applique la charte du projet : description, `references/charte/`, site, lien Figma, ou `neutre` |
 | `/retour-experience` | En fin de projet : ce qui doit remonter vers Socle ou vers Trame |
+| `/revue-figma [envoyer explorations \| envoyer vN \| commentaires]` | Mode Figma « en miroir » : envoyer les maquettes dans Figma pour la revue, ou relever les commentaires |
 
 Pour le reste, parle normalement : « on attaque la phase 3 », « propose-moi trois variantes de l'écran de réservation », « voici mes notes de la séance avec P2 ».
 
@@ -436,7 +449,7 @@ Non. Tu travailles en français avec Claude ; les maquettes sont des pages web q
 C'est le risque principal d'une IA, et Trame est construit pour le limiter : ce qui n'est pas sourcé devient une question, les maquettes ne peuvent utiliser que des composants existants, les calculs sont faits par des scripts, et rien n'est validé sans toi. Relis quand même : l'IA peut se tromper en toute bonne foi.
 
 **Et Figma ?**
-Il est optionnel. Avec le connecteur Figma, Claude peut lire un fichier (pour partir d'une maquette existante, ou reprendre les couleurs d'une charte). Les maquettes de référence restent en HTML, parce qu'elles sont cliquables, testables et construites avec les mêmes composants que le produit.
+Il garde sa place, mais plus comme référence : on choisit par projet de l'utiliser en entrée (esquisses transcrites par Claude), en miroir (pages de revue commentées par l'équipe), les deux, ou pas du tout. Voir la section 7, « Et Figma ? ».
 
 **Quel modèle de Claude utiliser ?**
 Sonnet par défaut, Opus pour les moments où le jugement compte : le cadrage (phase 1), la conception des parcours, des fonctionnalités et des variantes (phase 3), et la décision de go/no-go. Haiku suffit pour les tâches simples, comme mettre des notes de séance au propre ou faire le point avec `/statut`. On change de modèle en cours de session avec la commande `/model`. Les relecteurs de `/challenge` tournent toujours sur Sonnet. Comme la traçabilité, les calculs et le respect des composants sont vérifiés par des scripts, la qualité ne repose pas uniquement sur le modèle.
